@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Paper &amp; Archive · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb">
+        <a href="index.html" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_archive">All Issues &amp; Archive</span>
+      </div>
+      <h1 data-i18n="ep_title">E-PAPER &amp; ARCHIVE</h1>
+      <p class="page-lead" data-i18n="ep_lead">Browse monthly digital editions of SENGOL. Open any issue in the interactive flip-book reader to read Supreme Court &amp; High Court digests, new Acts, and human rights reports.</p>
+    </section>
+
+    <section class="section container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-year="all" data-i18n="filter_all">All Years</button>
+          <button class="filter-btn" data-year="2026">2026</button>
+          <button class="filter-btn" data-year="2025">2025</button>
+          <button class="filter-btn" data-year="2024">2024</button>
+        </div>
+        <input type="search" id="issueSearch" class="search-input" placeholder="Search issue or topic...">
+      </div>
+
+      <div class="grid-3" id="issuesGrid"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const ISSUES = [
+      { id: "december-2026", year: "2026", month: "December 2026", vol: "Vol. 34 · Issue 12", title: "Digital Privacy, Bail Jurisprudence &amp; BNSS Procedures", topic: "Constitutional Law · Criminal Procedure" },
+      { id: "november-2026", year: "2026", month: "November 2026", vol: "Vol. 34 · Issue 11", title: "Environmental Tribunals &amp; Coastal Regulation Rulings", topic: "Environment · NGT &amp; High Court" },
+      { id: "october-2026", year: "2026", month: "October 2026", vol: "Vol. 34 · Issue 10", title: "34th Anniversary Special: Legal Literacy in Tamil", topic: "Anniversary Edition · Tamil Legal Terms" },
+      { id: "september-2026", year: "2026", month: "September 2026", vol: "Vol. 34 · Issue 09", title: "Labour Codes, Gig Workers &amp; Social Security Rights", topic: "Labour Law · Human Rights" },
+      { id: "august-2026", year: "2026", month: "August 2026", vol: "Vol. 34 · Issue 08", title: "Independence Day Issue: Article 21 &amp; Personal Liberty", topic: "Fundamental Rights · Supreme Court" },
+      { id: "july-2026", year: "2026", month: "July 2026", vol: "Vol. 34 · Issue 07", title: "Consumer Protection &amp; E-Commerce Liability", topic: "Consumer Law · New Rules" },
+      { id: "december-2025", year: "2025", month: "December 2025", vol: "Vol. 33 · Issue 12", title: "Annual Digest of Madras High Court Landmark Rulings", topic: "Year-End Digest · High Court" },
+      { id: "june-2025", year: "2025", month: "June 2025", vol: "Vol. 33 · Issue 06", title: "Mediation Act &amp; Alternative Conflict Resolution", topic: "Conflict Resolution · Mediation" },
+      { id: "october-2024", year: "2024", month: "October 2024", vol: "Vol. 32 · Issue 10", title: "Transition to Bharatiya Nyaya Sanhita (BNS) Explained", topic: "Criminal Law Reform · Acts &amp; Rules" }
+    ];
+
+    const grid = document.getElementById('issuesGrid');
+    const searchInput = document.getElementById('issueSearch');
+    let activeYear = 'all';
+
+    function renderIssues() {
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const filtered = ISSUES.filter(item => {
+        const matchYear = activeYear === 'all' || item.year === activeYear;
+        const matchText = !q || item.month.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.topic.toLowerCase().includes(q);
+        return matchYear && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;"><p>No matching issues found. Try clearing your filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            <div class="card-meta">${item.vol} · ${item.month}</div>
+            <h3>${item.title}</h3>
+            <p>${item.topic}</p>
+          </div>
+          <div style="margin-top:1.5rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <a href="reader.html?issue=${item.id}" class="btn btn-solid btn-sm"><i class="fas fa-book-open"></i> Read Flip-book</a>
+            <a href="subscribe.html?plan=single" class="btn btn-sm">Order Print</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeYear = btn.getAttribute('data-year');
+        renderIssues();
+      });
+    });
+
+    searchInput.addEventListener('input', renderIssues);
+    renderIssues();
+
+    window.PAGE_I18N = {
+      en: {
+        ep_title: "E-PAPER &amp; ARCHIVE",
+        ep_lead: "Browse monthly digital editions of SENGOL. Open any issue in the interactive flip-book reader to read Supreme Court &amp; High Court digests, new Acts, and human rights reports.",
+        filter_all: "All Years"
+      },
+      ta: {
+        ep_title: "மின்-இதழ் &amp; காப்பகம்",
+        ep_lead: "செங்கோலின் மாதாந்திர டிஜிட்டல் பதிப்புகளைப் பார்வையிடுங்கள். உச்ச நீதிமன்ற மற்றும் உயர் நீதிமன்ற தீர்ப்புகள், புதிய சட்டங்கள் மற்றும் மனித உரிமை அறிக்கைகளை புத்தகப் பார்வையில் படிக்கவும்.",
+        filter_all: "அனைத்து ஆண்டுகள்"
+      }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flip-book Reader · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb">
+        <a href="index.html" data-i18n="nav_home">Home</a> <span>/</span>
+        <a href="e-paper.html" data-i18n="nav_archive_short">Archive</a> <span>/</span>
+        <span data-i18n="nav_flipbook">Flip-book Reader</span>
+      </div>
+      <h1 data-i18n="rd_title">FLIP-BOOK READER</h1>
+      <p class="page-lead" data-i18n="rd_lead">Turn pages digitally just like the printed monthly magazine. Use the Previous / Next controls or Left / Right arrow keys.</p>
+    </section>
+
+    <section class="section container">
+      <div class="reader-toolbar">
+        <div class="reader-controls">
+          <label for="issueSelect" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-dim);">Issue:</label>
+          <select id="issueSelect" class="reader-select">
+            <option value="december-2026">December 2026 · Vol. 34, Issue 12</option>
+            <option value="november-2026">November 2026 · Vol. 34, Issue 11</option>
+            <option value="october-2026">October 2026 · Vol. 34, Issue 10</option>
+          </select>
+        </div>
+
+        <div class="reader-controls">
+          <button class="btn btn-sm" id="prevSpread"><i class="fas fa-chevron-left"></i> Prev</button>
+          <span id="pageCounter" style="font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; min-width:110px; text-align:center;">Pages 1–2 / 6</span>
+          <button class="btn btn-sm" id="nextSpread">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="flipbook-stage">
+        <div class="flipbook-spread" id="spreadContainer"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.5rem;">
+          <span style="font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim);">Tip: Press ← / → arrow keys to turn pages</span>
+          <a href="subscribe.html" class="btn btn-sm btn-solid">Subscribe for Full Print &amp; PDF Archive</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const ISSUE_PAGES = {
+      "december-2026": [
+        {
+          folio: "COVER · DEC 2026",
+          title: "SENGOL · VOL 34 · ISSUE 12",
+          body: `<p><strong>சட்டம், நீதி, மனித உரிமை மற்றும் சச்சரவு தீர்வுக்கான இதழ்</strong></p>
+                 <p>In this December 2026 edition: Supreme Court guidelines on digital privacy and electronic evidence, Madras High Court bail jurisprudence under BNSS, and plain-language Tamil legal terminology.</p>
+                 <p><em>Published from Chennai since October 1992 · State Award Recipient.</em></p>`
+        },
+        {
+          folio: "EDITORIAL · PAGE 2",
+          title: "JUSTICE IN THE DIGITAL AGE",
+          body: `<p>Legal literacy is the bedrock of constitutional democracy. As procedural codes evolve, citizens must understand their rights in their mother tongue.</p>
+                 <p>சட்ட அறிவு என்பது ஜனநாயகத்தின் அடித்தளம். புதிய நடைமுறைச் சட்டங்கள் வரும்போது, சாமானிய மக்களுக்குத் தமிழில் தெளிவான விளக்கம் அவசியமாகிறது.</p>`
+        },
+        {
+          folio: "SUPREME COURT · PAGE 3",
+          title: "ARTICLE 21 &amp; PERSONAL LIBERTY",
+          body: `<p>The Supreme Court reiterated that prolonged pre-trial detention without timely framing of charges undermines Article 21 guarantees. Bail remains the rule, and jail the exception.</p>
+                 <p><strong>Key Citation:</strong> Constitutional Bench observations on speedy trial and digital case-flow management.</p>`
+        },
+        {
+          folio: "MADRAS HIGH COURT · PAGE 4",
+          title: "TAMIL IN COURT ADMINISTRATION",
+          body: `<p>A Division Bench reviewed practical steps to expand Tamil translations of standard civil plaints and consumer commission orders across district courts in Tamil Nadu.</p>
+                 <p>மாவட்ட நீதிமன்றங்களில் தமிழ் பயன்பாட்டை விரிவுபடுத்துவதற்கான வழிகாட்டுதல்கள்.</p>`
+        },
+        {
+          folio: "ACTS &amp; RULES · PAGE 5",
+          title: "BNSS SECTION-BY-SECTION GUIDE",
+          body: `<p>A comparative table for practitioners and law students mapping key arrest, remand, and electronic summons provisions under the Bharatiya Nagarik Suraksha Sanhita.</p>
+                 <p>Includes Tamil equivalents for 25 essential procedural terms.</p>`
+        },
+        {
+          folio: "LEGAL AID · PAGE 6",
+          title: "FREE LEGAL AID CLINICS &amp; HELPLINES",
+          body: `<p>How citizens can approach District Legal Services Authorities (DLSA) for free representation, Lok Adalat settlement, and mediation support.</p>
+                 <p><strong>NALSA Helpline:</strong> 15100 · <a href="legal-aid.html" style="text-decoration:underline;">Visit Legal Aid Portal →</a></p>`
+        }
+      ],
+      "november-2026": [
+        {
+          folio: "COVER · NOV 2026",
+          title: "SENGOL · VOL 34 · ISSUE 11",
+          body: `<p><strong>Environmental Tribunals &amp; Coastal Regulation</strong></p><p>Special focus on NGT Southern Zone orders, wetland conservation, and citizen standing in environmental PILs.</p>`
+        },
+        {
+          folio: "HIGH COURT · PAGE 2",
+          title: "COASTAL ZONE &amp; FISHERFOLK RIGHTS",
+          body: `<p>Analysis of recent Madras High Court directions protecting traditional coastal livelihoods alongside statutory environmental clearances.</p>`
+        },
+        {
+          folio: "HUMAN RIGHTS · PAGE 3",
+          title: "RIGHT TO CLEAN WATER &amp; AIR",
+          body: `<p>Tracing three decades of Indian jurisprudence recognizing environmental health as an inseparable facet of Article 21.</p>`
+        },
+        {
+          folio: "ARCHIVE · PAGE 4",
+          title: "TAMIL LEGAL GLOSSARY",
+          body: `<p>Standardized Tamil legal terms for environmental tort, strict liability, and public trust doctrine.</p>`
+        }
+      ],
+      "october-2026": [
+        {
+          folio: "ANNIVERSARY · OCT 2026",
+          title: "34 YEARS OF SENGOL (1992–2026)",
+          body: `<p>Commemorating our inaugural release at the Museum Theatre, Chennai in October 1992. Over three decades of uninterrupted legal journalism in Tamil.</p>`
+        },
+        {
+          folio: "TRIBUTE · PAGE 2",
+          title: "THREE DECADES OF LEGAL LITERACY",
+          body: `<p>Reflections from senior advocates, retired judges, and subscribers across 8+ countries on SENGOL's contribution to Tamil legal literature.</p>`
+        }
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const issueSelect = document.getElementById('issueSelect');
+    const spreadContainer = document.getElementById('spreadContainer');
+    const pageCounter = document.getElementById('pageCounter');
+    const prevBtn = document.getElementById('prevSpread');
+    const nextBtn = document.getElementById('nextSpread');
+
+    let currentIssue = ISSUE_PAGES[params.get('issue')] ? params.get('issue') : 'december-2026';
+    issueSelect.value = currentIssue;
+    let spreadIndex = 0;
+
+    function renderSpread() {
+      const pages = ISSUE_PAGES[currentIssue];
+      const leftIdx = spreadIndex * 2;
+      const rightIdx = leftIdx + 1;
+      const leftPage = pages[leftIdx];
+      const rightPage = pages[rightIdx];
+
+      const renderPage = (p, num) => p ? `
+        <div class="flipbook-page">
+          <div>
+            <div class="page-folio"><span>${p.folio}</span><span>#${num}</span></div>
+            <div class="page-body">
+              <h3>${p.title}</h3>
+              ${p.body}
+            </div>
+          </div>
+          <div class="page-footer"><span>SENGOL JOURNAL</span><span>PAGE ${num}</span></div>
+        </div>
+      ` : `
+        <div class="flipbook-page">
+          <div class="page-folio"><span>END OF PREVIEW</span><span>—</span></div>
+          <div class="page-body">
+            <h3>CONTINUE IN PRINT OR FULL ARCHIVE</h3>
+            <p>Subscribe to SENGOL to receive the full monthly printed journal and complete digital archive access.</p>
+            <a href="subscribe.html" class="btn btn-solid btn-sm">Subscribe Now</a>
+          </div>
+          <div class="page-footer"><span>SENGOL JOURNAL</span><span>EST. 1992</span></div>
+        </div>
+      `;
+
+      spreadContainer.innerHTML = renderPage(leftPage, leftIdx + 1) + renderPage(rightPage, rightIdx + 1);
+      const total = pages.length;
+      const shownEnd = Math.min(rightIdx + 1, total);
+      pageCounter.textContent = `Pages ${leftIdx + 1}–${shownEnd} / ${total}`;
+      prevBtn.disabled = spreadIndex === 0;
+      nextBtn.disabled = (spreadIndex + 1) * 2 >= total;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (spreadIndex > 0) { spreadIndex--; renderSpread(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      const total = ISSUE_PAGES[currentIssue].length;
+      if ((spreadIndex + 1) * 2 < total) { spreadIndex++; renderSpread(); }
+    });
+    issueSelect.addEventListener('change', () => {
+      currentIssue = issueSelect.value;
+      spreadIndex = 0;
+      renderSpread();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevBtn.click();
+      if (e.key === 'ArrowRight') nextBtn.click();
+    });
+
+    renderSpread();
+
+    window.PAGE_I18N = {
+      en: {
+        rd_title: "FLIP-BOOK READER",
+        rd_lead: "Turn pages digitally just like the printed monthly magazine. Use the Previous / Next controls or Left / Right arrow keys."
+      },
+      ta: {
+        rd_title: "புத்தகப் பார்வை வாசிப்பாளர்",
+        rd_lead: "அச்சிடப்பட்ட மாதாந்திர இதழைப் போலவே பக்கங்களை டிஜிட்டல் முறையில் புரட்டிப் படிக்கவும்."
+      }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

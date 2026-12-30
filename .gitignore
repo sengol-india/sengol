@@ -1,0 +1,6 @@
+push_to_github.py
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db

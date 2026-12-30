@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_careers">Careers</span></div>
+      <h1 data-i18n="car_title">CAREERS &amp; CONTRIBUTORS</h1>
+      <p class="page-lead" data-i18n="car_lead">Join our editorial desk or contribute legal research, Tamil translations, and court reporting.</p>
+    </section>
+
+    <section class="section container">
+      <div class="two-col">
+        <div>
+          <h2>OPEN ROLES</h2>
+          <div class="article-list">
+            <div class="article-row" style="grid-template-columns:1fr auto;">
+              <div>
+                <span class="tag">Editorial · Full-Time / Part-Time</span>
+                <h3>Tamil Legal Sub-Editor</h3>
+                <p>Translate and edit Supreme Court &amp; High Court judgment summaries into clear, idiomatic Tamil.</p>
+              </div>
+              <a href="#apply" class="btn btn-sm">Apply</a>
+            </div>
+            <div class="article-row" style="grid-template-columns:1fr auto;">
+              <div>
+                <span class="tag">Internship · Law Students</span>
+                <h3>Legal Research Intern</h3>
+                <p>Assist with statutory tracking, case citations, and human rights documentation (Chennai / Remote).</p>
+              </div>
+              <a href="#apply" class="btn btn-sm">Apply</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" id="apply">
+          <h3>Submit Application</h3>
+          <form data-sengol-form data-msg-en="Application received! Our editorial desk will review and reach out." data-msg-ta="உங்கள் விண்ணப்பம் பெறப்பட்டது! ஆசிரியர் குழு பரிசீலித்து தொடர்பு கொள்ளும்.">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="carName">Full Name</label>
+                <input id="carName" type="text" required>
+              </div>
+              <div class="form-group full">
+                <label for="carEmail">Email</label>
+                <input id="carEmail" type="email" required>
+              </div>
+              <div class="form-group full">
+                <label for="carRole">Role / Contribution</label>
+                <select id="carRole">
+                  <option>Tamil Legal Sub-Editor</option>
+                  <option>Legal Research Intern</option>
+                  <option>Guest Columnist / Advocate</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="carNote">Brief Profile / Writing Sample Link</label>
+                <textarea id="carNote" rows="3" required></textarea>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-solid">Send Application</button>
+              </div>
+            </div>
+            <div class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script>
+    window.PAGE_I18N = {
+      en: { car_title: "CAREERS &amp; CONTRIBUTORS", car_lead: "Join our editorial desk or contribute legal research, Tamil translations, and court reporting." },
+      ta: { car_title: "வேலைவாய்ப்பு &amp; பங்களிப்பாளர்கள்", car_lead: "எங்கள் ஆசிரியர் குழுவில் இணையுங்கள் அல்லது சட்ட ஆய்வு மற்றும் தமிழ் மொழிபெயர்ப்புகளில் பங்களிக்கவும்." }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

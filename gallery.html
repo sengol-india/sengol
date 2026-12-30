@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_gallery">Gallery</span></div>
+      <h1 data-i18n="gal_title">ARCHIVE GALLERY</h1>
+      <p class="page-lead" data-i18n="gal_lead">Milestones from over three decades of legal journalism, state award ceremonies, and public legal literacy events.</p>
+    </section>
+
+    <section class="section container">
+      <div class="grid-3">
+        <div class="card" style="cursor:pointer;" onclick="openModal('Inaugural Release · October 1992', 'First issue of SENGOL released at the Museum Theatre, Egmore, Chennai before judges, advocates, and literary figures.')">
+          <div>
+            <div class="card-meta">1992 · Chennai</div>
+            <i class="fas fa-landmark card-icon"></i>
+            <h3>Inaugural Issue Release</h3>
+            <p>Museum Theatre, Chennai — launching Tamil Nadu's dedicated monthly journal on law and human rights.</p>
+          </div>
+          <span class="card-link">View Details <i class="fas fa-expand"></i></span>
+        </div>
+
+        <div class="card" style="cursor:pointer;" onclick="openModal('State Government Recognition', 'Honoured by the Government of Tamil Nadu for pioneering contributions to legal literacy in the Tamil language.')">
+          <div>
+            <div class="card-meta">Award · Tamil Nadu</div>
+            <i class="fas fa-award card-icon"></i>
+            <h3>State Award Ceremony</h3>
+            <p>Recognition for promoting accessible legal education and standardized Tamil legal terminology.</p>
+          </div>
+          <span class="card-link">View Details <i class="fas fa-expand"></i></span>
+        </div>
+
+        <div class="card" style="cursor:pointer;" onclick="openModal('E-Paper Launch · 2007', 'Expanding SENGOL into digital publishing to serve Tamil readers and law libraries across 8+ countries.')">
+          <div>
+            <div class="card-meta">2007 · Digital</div>
+            <i class="fas fa-globe card-icon"></i>
+            <h3>E-Paper Edition Launch</h3>
+            <p>Bringing monthly legal digests and flip-book editions to global subscribers.</p>
+          </div>
+          <span class="card-link">View Details <i class="fas fa-expand"></i></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="galModal">
+    <div class="modal-box">
+      <button class="sidebar-close" style="position:absolute; top:1rem; right:1rem;" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <h2 id="modalTitle" style="margin-bottom:0.8rem;"></h2>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+  <script>
+    const modal = document.getElementById('galModal');
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      modal.classList.add('open');
+    }
+    function closeModal() { modal.classList.remove('open'); }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    window.PAGE_I18N = {
+      en: { gal_title: "ARCHIVE GALLERY", gal_lead: "Milestones from over three decades of legal journalism, state award ceremonies, and public legal literacy events." },
+      ta: { gal_title: "புகைப்படத் தொகுப்பு", gal_lead: "மூன்று தசாப்த கால சட்ட இதழியல், மாநில விருது விழாக்கள் மற்றும் சட்ட விழிப்புணர்வு நிகழ்வுகளின் மைல்கற்கள்." }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

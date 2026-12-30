@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_subscribe">Subscribe</span></div>
+      <h1 data-i18n="sub_page_title">SUBSCRIBE TO SENGOL</h1>
+      <p class="page-lead" data-i18n="sub_page_lead">Receive the monthly printed edition by post and unlock full digital flip-book &amp; archive access.</p>
+    </section>
+
+    <section class="section container">
+      <div class="sub-grid" style="margin-top:0;">
+        <div class="sub-card">
+          <div>
+            <div class="sub-type">Single Issue</div>
+            <div class="sub-price">₹75</div>
+            <div class="sub-desc">One printed copy delivered within India.</div>
+          </div>
+          <a href="#order" onclick="selectPlan('single')" class="btn btn-sm">Select</a>
+        </div>
+        <div class="sub-card featured">
+          <div>
+            <div class="sub-type">Yearly</div>
+            <div class="sub-price">₹900</div>
+            <div class="sub-desc">12 monthly print issues + digital access.</div>
+          </div>
+          <a href="#order" onclick="selectPlan('yearly')" class="btn btn-solid btn-sm">Select</a>
+        </div>
+        <div class="sub-card">
+          <div>
+            <div class="sub-type">Life</div>
+            <div class="sub-price">₹10,000</div>
+            <div class="sub-desc">One-time payment, lifetime print access.</div>
+          </div>
+          <a href="#order" onclick="selectPlan('life')" class="btn btn-sm">Select</a>
+        </div>
+        <div class="sub-card">
+          <div>
+            <div class="sub-type">Patron</div>
+            <div class="sub-price">₹25,000</div>
+            <div class="sub-desc">Support independent Tamil legal journalism.</div>
+          </div>
+          <a href="#order" onclick="selectPlan('patron')" class="btn btn-sm">Select</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="order">
+      <div class="two-col">
+        <div>
+          <h2>SUBSCRIPTION ORDER FORM</h2>
+          <form data-sengol-form data-msg-en="Subscription request recorded! Our circulation desk will contact you with payment confirmation." data-msg-ta="சந்தா கோரிக்கை பதிவு செய்யப்பட்டது! கட்டண விவரங்களுடன் எங்கள் குழு உங்களைத் தொடர்பு கொள்ளும்.">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="subPlan">Plan</label>
+                <select id="subPlan">
+                  <option value="single">Single Issue — ₹75</option>
+                  <option value="yearly" selected>Yearly (12 Issues) — ₹900</option>
+                  <option value="life">Life Membership — ₹10,000</option>
+                  <option value="patron">Patron Membership — ₹25,000</option>
+                  <option value="intl">International Airmail — USD $45 / Year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="subName">Full Name / Institution</label>
+                <input id="subName" type="text" required>
+              </div>
+              <div class="form-group">
+                <label for="subEmail">Email</label>
+                <input id="subEmail" type="email" required>
+              </div>
+              <div class="form-group">
+                <label for="subPhone">Phone / WhatsApp</label>
+                <input id="subPhone" type="tel" required>
+              </div>
+              <div class="form-group full">
+                <label for="subAddress">Postal Delivery Address (with PIN Code)</label>
+                <textarea id="subAddress" rows="3" required></textarea>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-solid">Submit Subscription Request</button>
+              </div>
+            </div>
+            <div class="form-feedback"></div>
+          </form>
+        </div>
+
+        <div class="callout">
+          <h3>Payment Methods</h3>
+          <p style="font-size:0.95rem; margin-bottom:1rem;">Subscriptions can be paid via Cheque, Demand Draft (DD), NEFT/IMPS, or UPI.</p>
+          <ul style="margin-left:1.1rem; color:var(--text-muted); font-size:0.92rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <li><strong>Cheque / DD in favour of:</strong> SENGOL</li>
+            <li><strong>Payable at:</strong> Chennai, Tamil Nadu</li>
+            <li><strong>Dispatch:</strong> Mailed every month by Registered / Book Post</li>
+            <li><strong>Libraries &amp; Institutions:</strong> Annual institutional invoicing available on request.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script>
+    function selectPlan(plan) {
+      const sel = document.getElementById('subPlan');
+      if (sel) sel.value = plan;
+    }
+    const urlPlan = new URLSearchParams(window.location.search).get('plan');
+    if (urlPlan) selectPlan(urlPlan);
+
+    window.PAGE_I18N = {
+      en: { sub_page_title: "SUBSCRIBE TO SENGOL", sub_page_lead: "Receive the monthly printed edition by post and unlock full digital flip-book &amp; archive access." },
+      ta: { sub_page_title: "செங்கோல் சந்தா", sub_page_lead: "மாதாந்திர அச்சுப் பிரதியை அஞ்சலில் பெறுங்கள் மற்றும் முழு டிஜிட்டல் காப்பக அணுகலைப் பெறுங்கள்." }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

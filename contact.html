@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · SENGOL Journal</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_contact">Contact</span></div>
+      <h1 data-i18n="ct_title">CONTACT SENGOL</h1>
+      <p class="page-lead" data-i18n="ct_lead">Reach our editorial office in Chennai for subscriptions, manuscript submissions, advertisements, or institutional inquiries.</p>
+    </section>
+
+    <section class="section container">
+      <div class="two-col">
+        <div>
+          <h2>SEND A MESSAGE</h2>
+          <form data-sengol-form data-msg-en="Message sent! Our Chennai editorial desk will reply shortly." data-msg-ta="செய்தி அனுப்பப்பட்டது! எங்கள் சென்னை அலுவலகம் விரைவில் பதிலளிக்கும்.">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ctName">Name</label>
+                <input id="ctName" type="text" required>
+              </div>
+              <div class="form-group">
+                <label for="ctEmail">Email</label>
+                <input id="ctEmail" type="email" required>
+              </div>
+              <div class="form-group full">
+                <label for="ctSubject">Subject</label>
+                <input id="ctSubject" type="text" required placeholder="Subscription / Editorial / Advertisement">
+              </div>
+              <div class="form-group full">
+                <label for="ctMsg">Message</label>
+                <textarea id="ctMsg" rows="5" required></textarea>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-solid">Send Message</button>
+              </div>
+            </div>
+            <div class="form-feedback"></div>
+          </form>
+        </div>
+
+        <div class="callout">
+          <h3>Editorial &amp; Circulation Office</h3>
+          <p style="margin-bottom:1.2rem;">SENGOL · Law, Justice &amp; Human Rights Monthly</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; color:var(--text-muted); font-size:0.95rem;">
+            <li><i class="fas fa-map-marker-alt" style="width:1.4rem;"></i> Chennai, Tamil Nadu, India</li>
+            <li><i class="fas fa-envelope" style="width:1.4rem;"></i> editor@sengol.in</li>
+            <li><i class="fas fa-globe" style="width:1.4rem;"></i> https://sengol.in/</li>
+            <li><i class="fas fa-clock" style="width:1.4rem;"></i> Mon – Fri · 10:00 AM – 5:30 PM IST</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script>
+    window.PAGE_I18N = {
+      en: { ct_title: "CONTACT SENGOL", ct_lead: "Reach our editorial office in Chennai for subscriptions, manuscript submissions, advertisements, or institutional inquiries." },
+      ta: { ct_title: "தொடர்பு கொள்ள", ct_lead: "சந்தா, கட்டுரை சமர்ப்பிப்புகள், விளம்பரங்கள் அல்லது நிறுவன விசாரணைகளுக்கு எங்கள் சென்னை அலுவலகத்தைத் தொடர்பு கொள்ளவும்." }
+    };
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
