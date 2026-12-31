@@ -232,8 +232,55 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 0;
+  padding: 1.05rem 0;
   gap: 1.25rem;
+}
+
+/* Horizontal 5-Tab Bar below Masthead */
+.tab-bar {
+  border-top: 1px solid var(--border);
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.tab-link.active {
+  color: var(--text);
+  border-bottom-color: var(--text);
+  font-weight: 500;
+}
+
+.tab-num {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
 }
 
 .logo {

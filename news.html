@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="dark" data-lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>செய்திகள் | News — செங்கோல்</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="siteSidebar"></div>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-header container">
+      <div class="breadcrumb"><a href="/" data-i18n="nav_home">முகப்பு</a> <span>/</span> <span data-i18n="nav_news">செய்திகள்</span></div>
+      <h1 data-i18n="nav_news">செய்திகள்</h1>
+      <p class="page-lead" data-i18n="news_lead">முக்கியமான நிகழ்வுகள் மற்றும் சரிபார்க்கப்பட்ட செய்தித் தொகுப்புகள் விரைவில் இங்கு வெளியிடப்படும்.</p>
+    </section>
+
+    <section class="section container">
+      <div class="callout" style="margin-bottom:2.5rem;">
+        <div class="card-meta" data-i18n="status_label">வெளியீட்டு நிலை</div>
+        <h3 style="margin-bottom:0.3rem;" data-i18n="news_status_title">செய்திகள் விரைவில் வெளியாகும்</h3>
+        <p style="font-size:0.92rem;" data-i18n="news_status_desc">முக்கியமான நிகழ்வுகள் மற்றும் சரிபார்க்கப்பட்ட செய்திச் சுருக்கங்கள் தேதி மற்றும் இடக் குறிப்புடன் இங்கு வெளியிடப்படும்.</p>
+      </div>
+
+      <div class="article-list">
+        <div class="article-row">
+          <div class="article-row-meta">01 · <span data-i18n="news_place_1">சென்னை / தமிழ்நாடு</span></div>
+          <div>
+            <span class="tag" data-i18n="coming_soon">விரைவில்</span>
+            <h3 data-i18n="news_slot_1">முதல் இதழ் செய்தித் தொகுப்பு</h3>
+            <p data-i18n="news_slot_desc">சரிபார்க்கப்பட்ட செய்திச் சுருக்கமும் முக்கிய விவரங்களும் விரைவில் வெளியிடப்படும்.</p>
+          </div>
+          <span class="article-row-meta" data-i18n="coming_soon">விரைவில்</span>
+        </div>
+
+        <div class="article-row">
+          <div class="article-row-meta">02 · <span data-i18n="news_place_2">செய்திப் பிரிவு</span></div>
+          <div>
+            <span class="tag" data-i18n="coming_soon">விரைவில்</span>
+            <h3 data-i18n="news_slot_2">சட்டம் &amp; பொது நல அறிவிப்புகள்</h3>
+            <p data-i18n="news_slot_desc">பொது நலன் சார்ந்த முக்கியச் செய்திகள் தேதி மற்றும் குறிப்புடன் இங்கு பதிவேற்றப்படும்.</p>
+          </div>
+          <span class="article-row-meta" data-i18n="coming_soon">விரைவில்</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    window.PAGE_I18N = {
+      ta: {
+        news_lead: "முக்கியமான நிகழ்வுகள் மற்றும் சரிபார்க்கப்பட்ட செய்தித் தொகுப்புகள் விரைவில் இங்கு வெளியிடப்படும்.",
+        status_label: "வெளியீட்டு நிலை",
+        news_status_title: "செய்திகள் விரைவில் வெளியாகும்",
+        news_status_desc: "முக்கியமான நிகழ்வுகள் மற்றும் சரிபார்க்கப்பட்ட செய்திச் சுருக்கங்கள் தேதி மற்றும் இடக் குறிப்புடன் இங்கு வெளியிடப்படும்.",
+        news_place_1: "சென்னை / தமிழ்நாடு",
+        news_place_2: "செய்திப் பிரிவு",
+        coming_soon: "விரைவில்",
+        news_slot_1: "முதல் இதழ் செய்தித் தொகுப்பு",
+        news_slot_2: "சட்டம் &amp; பொது நல அறிவிப்புகள்",
+        news_slot_desc: "சரிபார்க்கப்பட்ட செய்திச் சுருக்கமும் முக்கிய விவரங்களும் விரைவில் வெளியிடப்படும்."
+      },
+      en: {
+        news_lead: "Verified news briefs and timely public-interest dispatches will be published here shortly.",
+        status_label: "Publication Status",
+        news_status_title: "Dispatches Coming Soon",
+        news_status_desc: "Verified news briefs and timely updates will be published here with date, dateline, and concise summary.",
+        news_place_1: "Chennai / Tamil Nadu",
+        news_place_2: "Bureau Dispatch",
+        coming_soon: "Coming Soon",
+        news_slot_1: "Inaugural News Dispatch",
+        news_slot_2: "Legal &amp; Public Interest Briefs",
+        news_slot_desc: "A concise, verified journalistic brief will appear here once dispatches begin."
+      }
+    };
+  </script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

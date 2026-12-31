@@ -1,12 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ta" data-theme="dark" data-lang="ta">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact · SENGOL Journal</title>
+  <title>தொடர்பு கொள்க | Contact Us — செங்கோல்</title>
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -15,64 +15,103 @@
 
   <main>
     <section class="page-header container">
-      <div class="breadcrumb"><a href="/" data-i18n="nav_home">Home</a> <span>/</span> <span data-i18n="nav_contact">Contact</span></div>
-      <h1 data-i18n="ct_title">CONTACT SENGOL</h1>
-      <p class="page-lead" data-i18n="ct_lead">Reach our editorial office in Chennai for subscriptions, manuscript submissions, advertisements, or institutional inquiries.</p>
+      <div class="breadcrumb"><a href="/" data-i18n="nav_home">முகப்பு</a> <span>/</span> <span data-i18n="nav_contact">தொடர்பு கொள்க</span></div>
+      <h1 data-i18n="nav_contact">தொடர்பு கொள்க</h1>
+      <p class="page-lead" data-i18n="ct_lead">கட்டுரை சமர்ப்பிப்புகள், வாசகர் கருத்துகள் மற்றும் பொதுத் தொடர்புகளுக்கு எங்களை அணுகவும்.</p>
     </section>
 
     <section class="section container">
       <div class="two-col">
         <div>
-          <h2>SEND A MESSAGE</h2>
-          <form data-sengol-form data-msg-en="Message sent! Our Chennai editorial desk will reply shortly." data-msg-ta="செய்தி அனுப்பப்பட்டது! எங்கள் சென்னை அலுவலகம் விரைவில் பதிலளிக்கும்.">
+          <h2 data-i18n="ct_details_title">தொடர்பு விவரங்கள்</h2>
+          <div style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+            <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+              <span class="card-meta" style="margin:0;" data-i18n="ct_name_label">பெயர்</span>
+              <span style="font-weight:500;" data-i18n="ct_name_val">செங்கோல் ஆசிரியர் குழு</span>
+            </div>
+
+            <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+              <div>
+                <span class="card-meta" style="display:block; margin-bottom:0.25rem;" data-i18n="ct_email_label">மின்னஞ்சல் முகவரி</span>
+                <span id="contactEmailText" style="font-weight:500;">editor@sengol.in</span>
+              </div>
+              <button type="button" class="btn btn-sm" data-i18n="btn_copy" onclick="window.sengolCopyText(document.getElementById('contactEmailText').textContent, document.getElementById('copyFeedback'))">நகலெடுக்க</button>
+            </div>
+
+            <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+              <span class="card-meta" style="margin:0;" data-i18n="ct_web_label">இணையதளம்</span>
+              <a href="https://sengol.in" target="_blank" rel="noopener noreferrer" style="font-weight:500; text-decoration:underline;">https://sengol.in</a>
+            </div>
+
+            <div style="padding:1.25rem 0; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+              <span class="card-meta" style="margin:0;" data-i18n="ct_insta_label">இன்ஸ்டாகிராம்</span>
+              <span style="font-weight:500;">@sengol_minnithazh</span>
+            </div>
+          </div>
+          <p id="copyFeedback" style="font-size:0.8rem; margin-top:0.75rem; min-height:1.2rem; color:var(--text);"></p>
+        </div>
+
+        <div class="callout">
+          <h3 data-i18n="ct_form_title">செய்தி அனுப்ப</h3>
+          <form data-sengol-form data-msg-en="Thank you. Your inquiry has been noted by the Sengol editorial desk." data-msg-ta="நன்றி. உங்கள் செய்தி செங்கோல் ஆசிரியர் குழுவிற்குப் பதிவு செய்யப்பட்டது.">
             <div class="form-grid">
-              <div class="form-group">
-                <label for="ctName">Name</label>
+              <div class="form-group full">
+                <label for="ctName" data-i18n="form_name">உங்கள் பெயர்</label>
                 <input id="ctName" type="text" required>
               </div>
-              <div class="form-group">
-                <label for="ctEmail">Email</label>
+              <div class="form-group full">
+                <label for="ctEmail" data-i18n="form_email">மின்னஞ்சல்</label>
                 <input id="ctEmail" type="email" required>
               </div>
               <div class="form-group full">
-                <label for="ctSubject">Subject</label>
-                <input id="ctSubject" type="text" required placeholder="Subscription / Editorial / Advertisement">
+                <label for="ctMsg" data-i18n="form_msg">செய்தி</label>
+                <textarea id="ctMsg" rows="4" required></textarea>
               </div>
               <div class="form-group full">
-                <label for="ctMsg">Message</label>
-                <textarea id="ctMsg" rows="5" required></textarea>
-              </div>
-              <div class="form-group full">
-                <button type="submit" class="btn btn-solid">Send Message</button>
+                <button type="submit" class="btn btn-solid" data-i18n="btn_submit">அனுப்புக</button>
               </div>
             </div>
             <div class="form-feedback"></div>
           </form>
-        </div>
-
-        <div class="callout">
-          <h3>Editorial &amp; Circulation Office</h3>
-          <p style="margin-bottom:1.2rem;">SENGOL · Law, Justice &amp; Human Rights Monthly</p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.85rem; color:var(--text-muted); font-size:0.95rem;">
-            <li><i class="fas fa-map-marker-alt" style="width:1.4rem;"></i> Chennai, Tamil Nadu, India</li>
-            <li style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
-              <span><i class="fas fa-envelope" style="width:1.4rem;"></i> <span id="contactEmailText">editor@sengol.in</span></span>
-              <button type="button" class="btn btn-sm" onclick="window.sengolCopyText(document.getElementById('contactEmailText').textContent, document.getElementById('copyFeedback'))">Copy</button>
-            </li>
-            <li><i class="fas fa-globe" style="width:1.4rem;"></i> https://sengol.in/</li>
-            <li><i class="fas fa-clock" style="width:1.4rem;"></i> Mon – Fri · 10:00 AM – 5:30 PM IST</li>
-          </ul>
-          <p id="copyFeedback" style="font-size:0.8rem; margin-top:0.75rem; min-height:1.2rem; color:var(--text);"></p>
         </div>
       </div>
     </section>
   </main>
 
   <footer id="siteFooter"></footer>
+
   <script>
     window.PAGE_I18N = {
-      en: { ct_title: "CONTACT SENGOL", ct_lead: "Reach our editorial office in Chennai for subscriptions, manuscript submissions, advertisements, or institutional inquiries." },
-      ta: { ct_title: "தொடர்பு கொள்ள", ct_lead: "சந்தா, கட்டுரை சமர்ப்பிப்புகள், விளம்பரங்கள் அல்லது நிறுவன விசாரணைகளுக்கு எங்கள் சென்னை அலுவலகத்தைத் தொடர்பு கொள்ளவும்." }
+      ta: {
+        ct_lead: "கட்டுரை சமர்ப்பிப்புகள், வாசகர் கருத்துகள் மற்றும் பொதுத் தொடர்புகளுக்கு எங்களை அணுகவும்.",
+        ct_details_title: "தொடர்பு விவரங்கள்",
+        ct_name_label: "பெயர்",
+        ct_name_val: "செங்கோல் ஆசிரியர் குழு",
+        ct_email_label: "மின்னஞ்சல் முகவரி",
+        btn_copy: "நகலெடுக்க",
+        ct_web_label: "இணையதளம்",
+        ct_insta_label: "இன்ஸ்டாகிராம்",
+        ct_form_title: "செய்தி அனுப்ப",
+        form_name: "உங்கள் பெயர்",
+        form_email: "மின்னஞ்சல்",
+        form_msg: "செய்தி",
+        btn_submit: "அனுப்புக"
+      },
+      en: {
+        ct_lead: "Reach out for article submissions, reader feedback, and editorial correspondence.",
+        ct_details_title: "Contact Details",
+        ct_name_label: "Name",
+        ct_name_val: "Sengol Editorial Desk",
+        ct_email_label: "Email Address",
+        btn_copy: "Copy Email",
+        ct_web_label: "Website",
+        ct_insta_label: "Instagram ID",
+        ct_form_title: "Send a Note",
+        form_name: "Your Name",
+        form_email: "Email Address",
+        form_msg: "Message",
+        btn_submit: "Submit Inquiry"
+      }
     };
   </script>
   <script src="/assets/js/app.js"></script>
