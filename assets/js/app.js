@@ -66,33 +66,6 @@
             </div>
           </nav>
         </div>
-
-        <div class="tab-bar">
-          <div class="container">
-            <nav class="tab-list" aria-label="Primary sections">
-              <a href="/" class="tab-link ${isActive('index')}">
-                <span class="tab-num">01</span>
-                <span data-i18n="nav_home">முகப்பு</span>
-              </a>
-              <a href="/about" class="tab-link ${isActive('about')}">
-                <span class="tab-num">02</span>
-                <span data-i18n="nav_about">எங்களைப் பற்றி</span>
-              </a>
-              <a href="/articles" class="tab-link ${isActive('articles')}">
-                <span class="tab-num">03</span>
-                <span data-i18n="nav_articles">கட்டுரைகள்</span>
-              </a>
-              <a href="/news" class="tab-link ${isActive('news')}">
-                <span class="tab-num">04</span>
-                <span data-i18n="nav_news">செய்திகள்</span>
-              </a>
-              <a href="/contact" class="tab-link ${isActive('contact')}">
-                <span class="tab-num">05</span>
-                <span data-i18n="nav_contact">தொடர்பு கொள்க</span>
-              </a>
-            </nav>
-          </div>
-        </div>
       `;
     }
 
