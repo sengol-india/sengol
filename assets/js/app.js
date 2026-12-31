@@ -1,6 +1,8 @@
 /* ============================================================
    SENGOL (செங்கோல்) · 5-Tab Museum-Grade Monochrome E-Magazine
-   Clean Extensionless URLs · No Language/Theme in Sidebar
+   Header: Logo + Title/Tagline | Lang, Search, Menu
+   Sidebar: 5 Tabs + Site Settings (Theme & Translation Toggles)
+   Search: Articles & News Only
    ============================================================ */
 
 (function () {
@@ -29,7 +31,7 @@
       headerTarget.innerHTML = `
         <div class="meta-strip">
           <div class="container meta-strip-inner">
-            <span data-i18n="meta_issue">மின்னிதழ் • இதழ் 01</span>
+            <span data-i18n="meta_issue">மின்னிதழ் • விரைவில்</span>
             <span id="current-section-indicator" class="meta-strip-active" data-i18n="${PAGE_INDICATOR_MAP[CURRENT_SLUG] || 'nav_home'}">முகப்பு</span>
           </div>
         </div>
@@ -47,7 +49,11 @@
             </a>
 
             <div class="nav-controls">
-              <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search">
+              <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language" title="Switch Language">
+                <i class="fas fa-language"></i>
+                <span id="langLabel">EN</span>
+              </button>
+              <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search Articles &amp; News">
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
               </button>
@@ -83,40 +89,51 @@
               <a href="/contact" class="${isActive('contact')}"><span class="sidebar-nav-left"><span class="sidebar-num">05</span><span data-i18n="nav_contact">தொடர்பு கொள்க</span></span><span>→</span></a>
             </nav>
           </div>
+
           <div class="sidebar-bottom">
             <div class="sidebar-controls">
-              <div class="sidebar-control-group">
-                <span class="sidebar-control-label" data-i18n="sidebar_lang_label">மொழி / Language</span>
-                <div class="sidebar-seg">
-                  <button type="button" id="sidebarLangTa" class="sidebar-seg-btn">தமிழ்</button>
-                  <button type="button" id="sidebarLangEn" class="sidebar-seg-btn">English</button>
+              <div class="sidebar-settings-heading" data-i18n="site_settings">தள அமைப்புகள்</div>
+
+              <div class="sidebar-setting-row">
+                <div class="sidebar-setting-info">
+                  <span class="sidebar-setting-title" data-i18n="setting_theme">வண்ண அமைப்பு</span>
+                  <span class="sidebar-setting-sub" id="sidebarThemeState">இருள்</span>
                 </div>
+                <label class="mono-switch" id="sidebarThemeSwitchWrap" aria-label="Toggle Dark or Light Mode">
+                  <input type="checkbox" id="sidebarThemeSwitch">
+                  <span class="mono-switch-thumb"></span>
+                </label>
               </div>
-              <div class="sidebar-control-group">
-                <span class="sidebar-control-label" data-i18n="sidebar_theme_label">வண்ண அமைப்பு / Theme</span>
-                <div class="sidebar-seg">
-                  <button type="button" id="sidebarThemeDark" class="sidebar-seg-btn" data-i18n="theme_dark">இருள்</button>
-                  <button type="button" id="sidebarThemeLight" class="sidebar-seg-btn" data-i18n="theme_light">ஒளி</button>
+
+              <div class="sidebar-setting-row">
+                <div class="sidebar-setting-info">
+                  <span class="sidebar-setting-title" data-i18n="setting_lang">மொழிபெயர்ப்பு</span>
+                  <span class="sidebar-setting-sub" id="sidebarLangState">தமிழ்</span>
                 </div>
+                <label class="mono-switch" id="sidebarLangSwitchWrap" aria-label="Toggle Tamil or English">
+                  <input type="checkbox" id="sidebarLangSwitch">
+                  <span class="mono-switch-thumb"></span>
+                </label>
               </div>
             </div>
+
             <div class="sidebar-footer">
-              <span data-i18n="meta_issue">மின்னிதழ் • இதழ் 01</span>
+              <span data-i18n="meta_issue">மின்னிதழ் • விரைவில்</span>
               <span style="color:var(--text);" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
             </div>
           </div>
         </aside>
 
-        <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Sengol">
+        <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Articles and News">
           <div class="search-overlay-head">
             <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted);" data-i18n="search_header">செங்கோல் • தேடுக</span>
+              <span style="font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted);" data-i18n="search_header">செங்கோல் • கட்டுரைகள் &amp; செய்திகள் தேடல்</span>
               <button class="btn btn-sm" id="searchCloseBtn" type="button" data-i18n="btn_close_esc">மூடு [ESC]</button>
             </div>
           </div>
           <div class="search-overlay-body">
             <form id="globalSearchForm" class="search-form-row">
-              <input id="globalSearchInput" type="search" class="input-mono" placeholder="பகுதிகள், ஆசிரியர், கட்டுரைகள், செய்திகள்..." autocomplete="off">
+              <input id="globalSearchInput" type="search" class="input-mono" placeholder="கட்டுரைகள் மற்றும் செய்திகளைத் தேடுக..." autocomplete="off">
               <button type="submit" class="btn btn-solid" data-i18n="btn_search">தேடுக</button>
             </form>
             <div id="globalSearchResults" class="search-results-list"></div>
@@ -149,20 +166,21 @@
     ta: {
       brand_title: "செங்கோல்",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
-      meta_issue: "மின்னிதழ் • இதழ் 01",
+      meta_issue: "மின்னிதழ் • விரைவில்",
       sidebar_index: "பொருளடக்கம்",
+      site_settings: "தள அமைப்புகள்",
+      setting_theme: "வண்ண அமைப்பு",
+      setting_lang: "மொழிபெயர்ப்பு",
       btn_search: "தேடுக",
       btn_menu: "பட்டியல்",
       btn_close: "மூடு",
       btn_close_esc: "மூடு [ESC]",
-      sidebar_lang_label: "மொழி / Language",
-      sidebar_theme_label: "வண்ண அமைப்பு / Theme",
       theme_dark: "இருள்",
       theme_light: "ஒளி",
-      search_header: "செங்கோல் • தேடுக",
-      search_placeholder: "பகுதிகள், ஆசிரியர், கட்டுரைகள், செய்திகள்...",
-      search_hint: "விரைவாகச் செல்ல ஒரு வார்த்தையை உள்ளிடவும் (எ.கா: ஆசிரியர், கட்டுரைகள், செய்திகள், தொடர்பு).",
-      search_empty: "பொருத்தமான பகுதிகள் எதுவும் கிடைக்கவில்லை.",
+      search_header: "செங்கோல் • கட்டுரைகள் &amp; செய்திகள் தேடல்",
+      search_placeholder: "கட்டுரைகள் மற்றும் செய்திகளைத் தேடுக...",
+      search_hint: "கட்டுரைகள் மற்றும் செய்திகளைத் தேட ஒரு வார்த்தையை உள்ளிடவும். (முதல் இதழ் விரைவில் வெளியாகும்.)",
+      search_empty: "பொருத்தமான கட்டுரைகள் அல்லது செய்திகள் எதுவும் இல்லை — முதல் இதழ் விரைவில் வெளியாகும்.",
       nav_home: "முகப்பு",
       nav_about: "எங்களைப் பற்றி",
       nav_articles: "கட்டுரைகள்",
@@ -173,20 +191,21 @@
     en: {
       brand_title: "Sengol",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
-      meta_issue: "E-Magazine • Issue 01",
+      meta_issue: "E-Magazine • Coming Soon",
       sidebar_index: "Publication Index",
+      site_settings: "Site Settings",
+      setting_theme: "Theme Mode",
+      setting_lang: "Translation",
       btn_search: "Search",
       btn_menu: "Menu",
       btn_close: "Close",
       btn_close_esc: "Close [ESC]",
-      sidebar_lang_label: "Language / மொழி",
-      sidebar_theme_label: "Theme / வண்ண அமைப்பு",
       theme_dark: "Dark",
       theme_light: "Light",
-      search_header: "Sengol • Search",
-      search_placeholder: "Search sections, editor, articles, news...",
-      search_hint: "Enter a keyword to jump to a section (e.g., Editor, Articles, News, Contact).",
-      search_empty: "No matching sections found.",
+      search_header: "Sengol • Search Articles &amp; News",
+      search_placeholder: "Search articles and news...",
+      search_hint: "Search published articles and news dispatches. (Inaugural issue coming soon.)",
+      search_empty: "No matching articles or news found — inaugural content is coming soon.",
       nav_home: "Home",
       nav_about: "About Us",
       nav_articles: "Articles",
@@ -198,19 +217,24 @@
 
   renderLayout();
 
-  /* THEME TOGGLE (SIDEBAR) */
+  /* THEME TOGGLE (SIDEBAR SITE SETTINGS) */
   const html = document.documentElement;
-  const sidebarThemeDark = document.getElementById('sidebarThemeDark');
-  const sidebarThemeLight = document.getElementById('sidebarThemeLight');
+  const sidebarThemeSwitch = document.getElementById('sidebarThemeSwitch');
+  const sidebarThemeSwitchWrap = document.getElementById('sidebarThemeSwitchWrap');
+  const sidebarThemeState = document.getElementById('sidebarThemeState');
+
   let currentLang = 'ta';
   try { currentLang = localStorage.getItem('sengol_lang') || 'ta'; } catch (e) {}
 
   function applyTheme(theme) {
     const mode = theme === 'light' ? 'light' : 'dark';
     html.setAttribute('data-theme', mode);
-    if (sidebarThemeDark && sidebarThemeLight) {
-      sidebarThemeDark.classList.toggle('active', mode === 'dark');
-      sidebarThemeLight.classList.toggle('active', mode === 'light');
+    const isLight = mode === 'light';
+    if (sidebarThemeSwitch) sidebarThemeSwitch.checked = isLight;
+    if (sidebarThemeSwitchWrap) sidebarThemeSwitchWrap.classList.toggle('is-on', isLight);
+    if (sidebarThemeState) {
+      const dict = baseTranslations[currentLang];
+      sidebarThemeState.textContent = isLight ? dict.theme_light : dict.theme_dark;
     }
     try { localStorage.setItem('sengol_theme', mode); } catch (e) {}
   }
@@ -219,12 +243,18 @@
   try { savedTheme = localStorage.getItem('sengol_theme') || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
 
-  if (sidebarThemeDark) sidebarThemeDark.addEventListener('click', () => applyTheme('dark'));
-  if (sidebarThemeLight) sidebarThemeLight.addEventListener('click', () => applyTheme('light'));
+  if (sidebarThemeSwitch) {
+    sidebarThemeSwitch.addEventListener('change', () => {
+      applyTheme(sidebarThemeSwitch.checked ? 'light' : 'dark');
+    });
+  }
 
-  /* LANGUAGE TOGGLE (SIDEBAR) */
-  const sidebarLangTa = document.getElementById('sidebarLangTa');
-  const sidebarLangEn = document.getElementById('sidebarLangEn');
+  /* LANGUAGE TOGGLE (HEADER BUTTON + SIDEBAR SITE SETTINGS SWITCH) */
+  const langToggle = document.getElementById('langToggle');
+  const langLabel = document.getElementById('langLabel');
+  const sidebarLangSwitch = document.getElementById('sidebarLangSwitch');
+  const sidebarLangSwitchWrap = document.getElementById('sidebarLangSwitchWrap');
+  const sidebarLangState = document.getElementById('sidebarLangState');
 
   function getTranslation(lang, key) {
     if (window.PAGE_I18N && window.PAGE_I18N[lang] && window.PAGE_I18N[lang][key]) {
@@ -243,19 +273,36 @@
       const val = getTranslation(currentLang, key);
       if (val) el.innerHTML = val;
     });
-    if (sidebarLangTa && sidebarLangEn) {
-      sidebarLangTa.classList.toggle('active', currentLang === 'ta');
-      sidebarLangEn.classList.toggle('active', currentLang === 'en');
-    }
+
+    const isEn = currentLang === 'en';
+    if (langLabel) langLabel.textContent = isEn ? 'தமிழ்' : 'EN';
+    if (sidebarLangSwitch) sidebarLangSwitch.checked = isEn;
+    if (sidebarLangSwitchWrap) sidebarLangSwitchWrap.classList.toggle('is-on', isEn);
+    if (sidebarLangState) sidebarLangState.textContent = isEn ? 'English' : 'தமிழ்';
+
     html.setAttribute('lang', currentLang);
     html.setAttribute('data-lang', currentLang);
     try { localStorage.setItem('sengol_lang', currentLang); } catch (e) {}
+
+    applyTheme(html.getAttribute('data-theme') || 'dark');
 
     const gInput = document.getElementById('globalSearchInput');
     if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
     renderSearchResults(gInput ? gInput.value : '');
 
     document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang: currentLang } }));
+  }
+
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ta' ? 'en' : 'ta');
+    });
+  }
+
+  if (sidebarLangSwitch) {
+    sidebarLangSwitch.addEventListener('change', () => {
+      applyLanguage(sidebarLangSwitch.checked ? 'en' : 'ta');
+    });
   }
 
   /* SIDEBAR DRAWER */
@@ -282,13 +329,24 @@
   if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
   if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
 
-  /* SEARCH OVERLAY */
-  const SEARCH_INDEX = [
-    { url: '/', key: 'nav_home', kw: 'home mugappu quote overview sengol முகப்பு மேற்கோள் அறிமுகம் மின்னிதழ்' },
-    { url: '/about', key: 'nav_about', kw: 'about mission purpose editor aasiriyar team bio ஆசிரியர் எங்களைப் பற்றி நோக்கம் குழு' },
-    { url: '/articles', key: 'nav_articles', kw: 'articles katturaigal essays editorial society culture கட்டுரைகள் தலையங்கம் சமூகம் பண்பாடு' },
-    { url: '/news', key: 'nav_news', kw: 'news seithigal dispatch updates செய்திகள்' },
-    { url: '/contact', key: 'nav_contact', kw: 'contact email website instagram name தொடர்பு மின்னஞ்சல் இன்ஸ்டாகிராம் பெயர்' }
+  /* SEARCH OVERLAY — ONLY ARTICLES & NEWS */
+  const EDITORIAL_SEARCH_INDEX = [
+    {
+      url: '/articles',
+      type_ta: 'கட்டுரைகள் · விரைவில்',
+      type_en: 'Articles · Coming Soon',
+      title_ta: 'கட்டுரைகள் பிரிவு (விரைவில் வெளியாகும்)',
+      title_en: 'Articles Section (Coming Soon)',
+      kw: 'articles katturaigal essays editorial society culture law கட்டுரைகள் தலையங்கம் சமூகம் பண்பாடு சட்டம்'
+    },
+    {
+      url: '/news',
+      type_ta: 'செய்திகள் · விரைவில்',
+      type_en: 'News · Coming Soon',
+      title_ta: 'செய்திகள் பிரிவு (விரைவில் வெளியாகும்)',
+      title_en: 'News Dispatches (Coming Soon)',
+      kw: 'news seithigal dispatch updates chennai tamil nadu செய்திகள் அறிவிப்புகள்'
+    }
   ];
 
   const searchOverlay = document.getElementById('searchOverlay');
@@ -306,18 +364,27 @@
       globalSearchResults.innerHTML = `<p style="padding:1.2rem 0; font-size:0.9rem;">${dict.search_hint}</p>`;
       return;
     }
-    const matches = SEARCH_INDEX.filter((item) => {
-      const title = (dict[item.key] || '').toLowerCase();
-      return title.includes(q) || item.kw.toLowerCase().includes(q);
+    const matches = EDITORIAL_SEARCH_INDEX.filter((item) => {
+      const title = currentLang === 'ta' ? item.title_ta : item.title_en;
+      return title.toLowerCase().includes(q) || item.kw.toLowerCase().includes(q);
     });
     if (!matches.length) {
-      globalSearchResults.innerHTML = `<p style="padding:1.2rem 0; font-size:0.9rem;">${dict.search_empty}</p>`;
+      globalSearchResults.innerHTML = `
+        <p style="padding:1.2rem 0; font-size:0.9rem;">${dict.search_empty}</p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <a href="/articles" class="btn btn-sm">${dict.nav_articles}</a>
+          <a href="/news" class="btn btn-sm">${dict.nav_news}</a>
+        </div>
+      `;
       return;
     }
     globalSearchResults.innerHTML = matches.map((m) => `
       <a href="${m.url}" class="search-result-item">
-        <span style="font-size:1.1rem; font-weight:500;">${dict[m.key]}</span>
-        <span style="font-size:0.8rem; color:var(--text-muted);">→</span>
+        <div>
+          <div style="font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.2rem;">${currentLang === 'ta' ? m.type_ta : m.type_en}</div>
+          <span style="font-size:1.08rem; font-weight:500;">${currentLang === 'ta' ? m.title_ta : m.title_en}</span>
+        </div>
+        <span style="font-size:0.85rem; color:var(--text-muted);">→</span>
       </a>
     `).join('');
   }
@@ -360,9 +427,6 @@
       closeSearch();
     }
   });
-
-  if (sidebarLangTa) sidebarLangTa.addEventListener('click', () => applyLanguage('ta'));
-  if (sidebarLangEn) sidebarLangEn.addEventListener('click', () => applyLanguage('en'));
 
   applyLanguage(currentLang);
 
