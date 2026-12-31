@@ -1,15 +1,38 @@
 /* ============================================================
-   SENGOL · Shared Layout, Theme, Language (EN/TA) & Interactions
+   SENGOL (செங்கோல்) · Shared Masthead, Search, Sidebar & i18n
+   Clean Extensionless URLs · No Language/Theme in Sidebar
    ============================================================ */
 
 (function () {
-  const CURRENT_PAGE = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const rawSlug = window.location.pathname.replace(/\/+$/, '').split('/').pop() || '';
+  const CURRENT_SLUG = rawSlug.replace(/\.html$/i, '').toLowerCase() || 'index';
 
-  function isActive(pages) {
-    return pages.includes(CURRENT_PAGE) ? 'active' : '';
+  function isActive(slugs) {
+    return slugs.includes(CURRENT_SLUG) ? 'active' : '';
   }
 
-  /* 1. RENDER SHARED HEADER, SIDEBAR & FOOTER */
+  const PAGE_INDICATOR_MAP = {
+    index: 'nav_home',
+    about: 'nav_about_us',
+    'editor-profile': 'nav_editor',
+    'editorial-board': 'nav_board',
+    projects: 'nav_projects',
+    'e-paper': 'nav_archive_short',
+    reader: 'nav_flipbook',
+    judgments: 'nav_judgments',
+    'human-rights': 'nav_rights',
+    'acts-rules': 'nav_acts',
+    'legal-aid': 'nav_legalaid',
+    gallery: 'nav_gallery',
+    'ad-tariff': 'nav_ad',
+    careers: 'nav_careers',
+    donate: 'nav_donate',
+    links: 'nav_links',
+    subscribe: 'nav_subscribe',
+    contact: 'nav_contact',
+    privacy: 'footer_privacy'
+  };
+
   function renderLayout() {
     const headerTarget = document.getElementById('siteHeader');
     const sidebarTarget = document.getElementById('siteSidebar');
@@ -18,80 +41,94 @@
     if (headerTarget) {
       headerTarget.className = 'site-header';
       headerTarget.innerHTML = `
+        <div class="meta-strip">
+          <div class="container meta-strip-inner">
+            <span data-i18n="meta_issue">E-Magazine • Est. 1992 · Issue 12</span>
+            <span id="current-section-indicator" class="meta-strip-active" data-i18n="${PAGE_INDICATOR_MAP[CURRENT_SLUG] || 'nav_home'}">Home</span>
+          </div>
+        </div>
         <div class="container">
           <nav class="navbar" aria-label="Main navigation">
-            <a href="index.html" class="logo" aria-label="Sengol Home">
+            <a href="/" class="logo" aria-label="Sengol Home">
               <span class="logo-icon">
-                <img src="assets/images/logo.png" alt="Sengol Logo">
+                <img src="/assets/images/logo.png" alt="Sengol Logo">
               </span>
-              <span>SENGOL<span>.</span></span>
+              <span class="logo-text">
+                <span class="logo-title" data-i18n="brand_title">SENGOL</span>
+                <span class="logo-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+              </span>
             </a>
 
             <div class="nav-links">
-              <a href="index.html" class="${isActive(['index.html', ''])}" data-i18n="nav_home">Home</a>
+              <a href="/" class="${isActive(['index', ''])}" data-i18n="nav_home">Home</a>
 
               <div class="nav-item">
-                <a href="about.html" class="${isActive(['about.html', 'editor-profile.html', 'editorial-board.html', 'projects.html'])}">
-                  <span data-i18n="nav_about">About</span> <i class="fas fa-chevron-down" style="font-size:0.65rem"></i>
+                <a href="/about" class="${isActive(['about', 'editor-profile', 'editorial-board', 'projects'])}">
+                  <span data-i18n="nav_about">About</span> <i class="fas fa-chevron-down" style="font-size:0.62rem"></i>
                 </a>
                 <div class="nav-dropdown">
-                  <a href="about.html" data-i18n="nav_about_us">About Us</a>
-                  <a href="editor-profile.html" data-i18n="nav_editor">Editor Profile</a>
-                  <a href="editorial-board.html" data-i18n="nav_board">Editorial Board</a>
-                  <a href="projects.html" data-i18n="nav_projects">Projects & Reports</a>
+                  <a href="/about" data-i18n="nav_about_us">About Us</a>
+                  <a href="/editor-profile" data-i18n="nav_editor">Editor Profile</a>
+                  <a href="/editorial-board" data-i18n="nav_board">Editorial Board</a>
+                  <a href="/projects" data-i18n="nav_projects">Projects &amp; Reports</a>
                 </div>
               </div>
 
               <div class="nav-item">
-                <a href="e-paper.html" class="${isActive(['e-paper.html', 'reader.html'])}">
-                  <span data-i18n="nav_epaper">E-Paper</span> <i class="fas fa-chevron-down" style="font-size:0.65rem"></i>
+                <a href="/e-paper" class="${isActive(['e-paper', 'reader'])}">
+                  <span data-i18n="nav_epaper">E-Paper</span> <i class="fas fa-chevron-down" style="font-size:0.62rem"></i>
                 </a>
                 <div class="nav-dropdown">
-                  <a href="e-paper.html" data-i18n="nav_archive">All Issues & Archive</a>
-                  <a href="reader.html?issue=december-2026" data-i18n="nav_flipbook">Flip-book Reader</a>
+                  <a href="/e-paper" data-i18n="nav_archive">All Issues &amp; Archive</a>
+                  <a href="/reader?issue=december-2026" data-i18n="nav_flipbook">Flip-book Reader</a>
                 </div>
               </div>
 
               <div class="nav-item">
-                <a href="judgments.html" class="${isActive(['judgments.html', 'human-rights.html', 'acts-rules.html', 'legal-aid.html'])}">
-                  <span data-i18n="nav_legal">Legal</span> <i class="fas fa-chevron-down" style="font-size:0.65rem"></i>
+                <a href="/judgments" class="${isActive(['judgments', 'human-rights', 'acts-rules', 'legal-aid'])}">
+                  <span data-i18n="nav_legal">Legal</span> <i class="fas fa-chevron-down" style="font-size:0.62rem"></i>
                 </a>
                 <div class="nav-dropdown">
-                  <a href="judgments.html" data-i18n="nav_judgments">Judgments</a>
-                  <a href="human-rights.html" data-i18n="nav_rights">Human Rights</a>
-                  <a href="acts-rules.html" data-i18n="nav_acts">Acts & Rules</a>
-                  <a href="legal-aid.html" data-i18n="nav_legalaid">Legal Aid</a>
+                  <a href="/judgments" data-i18n="nav_judgments">Judgments</a>
+                  <a href="/human-rights" data-i18n="nav_rights">Human Rights</a>
+                  <a href="/acts-rules" data-i18n="nav_acts">Acts &amp; Rules</a>
+                  <a href="/legal-aid" data-i18n="nav_legalaid">Legal Aid</a>
                 </div>
               </div>
 
               <div class="nav-item">
-                <a href="gallery.html" class="${isActive(['gallery.html', 'ad-tariff.html', 'careers.html', 'donate.html', 'links.html'])}">
-                  <span data-i18n="nav_more">More</span> <i class="fas fa-chevron-down" style="font-size:0.65rem"></i>
+                <a href="/gallery" class="${isActive(['gallery', 'ad-tariff', 'careers', 'donate', 'links'])}">
+                  <span data-i18n="nav_more">More</span> <i class="fas fa-chevron-down" style="font-size:0.62rem"></i>
                 </a>
                 <div class="nav-dropdown">
-                  <a href="gallery.html" data-i18n="nav_gallery">Gallery</a>
-                  <a href="ad-tariff.html" data-i18n="nav_ad">AD Tariff</a>
-                  <a href="careers.html" data-i18n="nav_careers">Careers</a>
-                  <a href="donate.html" data-i18n="nav_donate">Donate</a>
-                  <a href="links.html" data-i18n="nav_links">Useful Links</a>
+                  <a href="/gallery" data-i18n="nav_gallery">Gallery</a>
+                  <a href="/ad-tariff" data-i18n="nav_ad">AD Tariff</a>
+                  <a href="/careers" data-i18n="nav_careers">Careers</a>
+                  <a href="/donate" data-i18n="nav_donate">Donate</a>
+                  <a href="/links" data-i18n="nav_links">Useful Links</a>
                 </div>
               </div>
 
-              <a href="subscribe.html" class="${isActive(['subscribe.html'])}" data-i18n="nav_subscribe">Subscribe</a>
-              <a href="contact.html" class="${isActive(['contact.html'])}" data-i18n="nav_contact">Contact</a>
+              <a href="/subscribe" class="${isActive(['subscribe'])}" data-i18n="nav_subscribe">Subscribe</a>
+              <a href="/contact" class="${isActive(['contact'])}" data-i18n="nav_contact">Contact</a>
             </div>
 
             <div class="nav-controls">
-              <button class="icon-btn" id="langToggle" title="Translate to Tamil / English">
+              <button class="icon-btn" id="langToggle" type="button" title="Switch Language">
                 <i class="fas fa-language"></i>
                 <span id="langLabel">தமிழ்</span>
               </button>
-              <button class="icon-btn" id="themeToggle" title="Toggle light/dark theme">
+              <button class="icon-btn" id="themeToggle" type="button" title="Toggle Theme">
                 <i class="fas fa-sun" id="themeIcon"></i>
                 <span id="themeLabel">Light</span>
               </button>
-              <button class="menu-icon" id="menuOpen" aria-label="Open menu">
+              <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search">
+                <i class="fas fa-search"></i>
+                <span data-i18n="btn_search">Search</span>
+              </button>
+              <button class="menu-btn-solid" id="menuOpen" type="button" aria-label="Open menu">
                 <i class="fas fa-bars"></i>
+                <span data-i18n="btn_menu">Menu</span>
               </button>
             </div>
           </nav>
@@ -102,35 +139,59 @@
     if (sidebarTarget) {
       sidebarTarget.innerHTML = `
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
-        <aside class="sidebar" id="sidebar" aria-label="Mobile navigation">
-          <div class="sidebar-header">
-            <div class="sidebar-title" data-i18n="menu_title">MENU</div>
-            <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
-              <i class="fas fa-times"></i>
-            </button>
+        <aside class="sidebar" id="sidebar" aria-label="Editorial navigation">
+          <div>
+            <div class="sidebar-header">
+              <div>
+                <div class="sidebar-title" data-i18n="brand_title">SENGOL</div>
+                <div class="sidebar-subtitle" data-i18n="sidebar_index">Publication Index</div>
+              </div>
+              <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
+                <i class="fas fa-times"></i> <span data-i18n="btn_close">Close</span>
+              </button>
+            </div>
+            <nav class="sidebar-nav">
+              <a href="/" class="${isActive(['index', ''])}"><span class="sidebar-nav-left"><span class="sidebar-num">01</span><span data-i18n="nav_home">Home</span></span><span>→</span></a>
+              <a href="/e-paper" class="${isActive(['e-paper'])}"><span class="sidebar-nav-left"><span class="sidebar-num">02</span><span data-i18n="nav_archive">All Issues &amp; Archive</span></span><span>→</span></a>
+              <a href="/reader?issue=december-2026" class="${isActive(['reader'])}"><span class="sidebar-nav-left"><span class="sidebar-num">03</span><span data-i18n="nav_flipbook">Flip-book Reader</span></span><span>→</span></a>
+              <a href="/judgments" class="${isActive(['judgments'])}"><span class="sidebar-nav-left"><span class="sidebar-num">04</span><span data-i18n="nav_judgments">Judgments</span></span><span>→</span></a>
+              <a href="/human-rights" class="${isActive(['human-rights'])}"><span class="sidebar-nav-left"><span class="sidebar-num">05</span><span data-i18n="nav_rights">Human Rights</span></span><span>→</span></a>
+              <a href="/acts-rules" class="${isActive(['acts-rules'])}"><span class="sidebar-nav-left"><span class="sidebar-num">06</span><span data-i18n="nav_acts">Acts &amp; Rules</span></span><span>→</span></a>
+              <a href="/legal-aid" class="${isActive(['legal-aid'])}"><span class="sidebar-nav-left"><span class="sidebar-num">07</span><span data-i18n="nav_legalaid">Legal Aid</span></span><span>→</span></a>
+              <a href="/about" class="${isActive(['about'])}"><span class="sidebar-nav-left"><span class="sidebar-num">08</span><span data-i18n="nav_about_us">About Us</span></span><span>→</span></a>
+              <a href="/editor-profile" class="${isActive(['editor-profile'])}"><span class="sidebar-nav-left"><span class="sidebar-num">09</span><span data-i18n="nav_editor">Editor Profile</span></span><span>→</span></a>
+              <a href="/editorial-board" class="${isActive(['editorial-board'])}"><span class="sidebar-nav-left"><span class="sidebar-num">10</span><span data-i18n="nav_board">Editorial Board</span></span><span>→</span></a>
+              <a href="/projects" class="${isActive(['projects'])}"><span class="sidebar-nav-left"><span class="sidebar-num">11</span><span data-i18n="nav_projects">Projects &amp; Reports</span></span><span>→</span></a>
+              <a href="/gallery" class="${isActive(['gallery'])}"><span class="sidebar-nav-left"><span class="sidebar-num">12</span><span data-i18n="nav_gallery">Gallery</span></span><span>→</span></a>
+              <a href="/ad-tariff" class="${isActive(['ad-tariff'])}"><span class="sidebar-nav-left"><span class="sidebar-num">13</span><span data-i18n="nav_ad">AD Tariff</span></span><span>→</span></a>
+              <a href="/careers" class="${isActive(['careers'])}"><span class="sidebar-nav-left"><span class="sidebar-num">14</span><span data-i18n="nav_careers">Careers</span></span><span>→</span></a>
+              <a href="/donate" class="${isActive(['donate'])}"><span class="sidebar-nav-left"><span class="sidebar-num">15</span><span data-i18n="nav_donate">Donate</span></span><span>→</span></a>
+              <a href="/links" class="${isActive(['links'])}"><span class="sidebar-nav-left"><span class="sidebar-num">16</span><span data-i18n="nav_links">Useful Links</span></span><span>→</span></a>
+              <a href="/subscribe" class="${isActive(['subscribe'])}"><span class="sidebar-nav-left"><span class="sidebar-num">17</span><span data-i18n="nav_subscribe">Subscribe</span></span><span>→</span></a>
+              <a href="/contact" class="${isActive(['contact'])}"><span class="sidebar-nav-left"><span class="sidebar-num">18</span><span data-i18n="nav_contact">Contact</span></span><span>→</span></a>
+            </nav>
           </div>
-          <nav class="sidebar-nav">
-            <a href="index.html" class="${isActive(['index.html', ''])}"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
-            <a href="e-paper.html" class="${isActive(['e-paper.html'])}"><i class="fas fa-archive"></i> <span data-i18n="nav_archive">All Issues & Archive</span></a>
-            <a href="reader.html?issue=december-2026" class="${isActive(['reader.html'])}"><i class="fas fa-book-open"></i> <span data-i18n="nav_flipbook">Flip-book Reader</span></a>
-            <a href="judgments.html" class="${isActive(['judgments.html'])}"><i class="fas fa-gavel"></i> <span data-i18n="nav_judgments">Judgments</span></a>
-            <a href="human-rights.html" class="${isActive(['human-rights.html'])}"><i class="fas fa-balance-scale"></i> <span data-i18n="nav_rights">Human Rights</span></a>
-            <a href="acts-rules.html" class="${isActive(['acts-rules.html'])}"><i class="fas fa-file-contract"></i> <span data-i18n="nav_acts">Acts & Rules</span></a>
-            <a href="legal-aid.html" class="${isActive(['legal-aid.html'])}"><i class="fas fa-hands-helping"></i> <span data-i18n="nav_legalaid">Legal Aid</span></a>
-            <a href="about.html" class="${isActive(['about.html'])}"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about_us">About Us</span></a>
-            <a href="editor-profile.html" class="${isActive(['editor-profile.html'])}"><i class="fas fa-user-tie"></i> <span data-i18n="nav_editor">Editor Profile</span></a>
-            <a href="editorial-board.html" class="${isActive(['editorial-board.html'])}"><i class="fas fa-users"></i> <span data-i18n="nav_board">Editorial Board</span></a>
-            <a href="projects.html" class="${isActive(['projects.html'])}"><i class="fas fa-project-diagram"></i> <span data-i18n="nav_projects">Projects & Reports</span></a>
-            <a href="gallery.html" class="${isActive(['gallery.html'])}"><i class="fas fa-images"></i> <span data-i18n="nav_gallery">Gallery</span></a>
-            <a href="ad-tariff.html" class="${isActive(['ad-tariff.html'])}"><i class="fas fa-ad"></i> <span data-i18n="nav_ad">AD Tariff</span></a>
-            <a href="careers.html" class="${isActive(['careers.html'])}"><i class="fas fa-briefcase"></i> <span data-i18n="nav_careers">Careers</span></a>
-            <a href="donate.html" class="${isActive(['donate.html'])}"><i class="fas fa-heart"></i> <span data-i18n="nav_donate">Donate</span></a>
-            <a href="links.html" class="${isActive(['links.html'])}"><i class="fas fa-external-link-alt"></i> <span data-i18n="nav_links">Useful Links</span></a>
-            <a href="subscribe.html" class="${isActive(['subscribe.html'])}"><i class="fas fa-envelope-open-text"></i> <span data-i18n="nav_subscribe">Subscribe</span></a>
-            <a href="contact.html" class="${isActive(['contact.html'])}"><i class="fas fa-phone-alt"></i> <span data-i18n="nav_contact">Contact</span></a>
-          </nav>
-          <div class="sidebar-footer" data-i18n="sidebar_footer">Est. 1992 · Chennai, India</div>
+          <div class="sidebar-footer">
+            <span data-i18n="sidebar_footer">Est. 1992 · Chennai, India</span>
+            <span style="color:var(--text);" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+          </div>
         </aside>
+
+        <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Sengol">
+          <div class="search-overlay-head">
+            <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted);" data-i18n="search_header">Sengol • Search</span>
+              <button class="btn btn-sm" id="searchCloseBtn" type="button" data-i18n="btn_close_esc">Close [ESC]</button>
+            </div>
+          </div>
+          <div class="search-overlay-body">
+            <form id="globalSearchForm" class="search-form-row">
+              <input id="globalSearchInput" type="search" class="input-mono" placeholder="Search sections, judgments, acts, e-paper..." autocomplete="off">
+              <button type="submit" class="btn btn-solid" data-i18n="btn_search">Search</button>
+            </form>
+            <div id="globalSearchResults" class="search-results-list"></div>
+          </div>
+        </div>
       `;
     }
 
@@ -140,52 +201,55 @@
         <div class="container">
           <div class="footer-grid">
             <div class="footer-col">
-              <div class="logo" style="margin-bottom: 1rem;">
+              <a href="/" class="logo" style="margin-bottom: 1rem;">
                 <span class="logo-icon">
-                  <img src="assets/images/logo.png" alt="Sengol Logo">
+                  <img src="/assets/images/logo.png" alt="Sengol Logo">
                 </span>
-                <span>SENGOL<span>.</span></span>
-              </div>
+                <span class="logo-text">
+                  <span class="logo-title" data-i18n="brand_title">SENGOL</span>
+                  <span class="logo-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+                </span>
+              </a>
               <p style="font-size:0.9rem;" data-i18n="footer_about">The pioneering Tamil monthly journal dedicated to law, justice, human rights, and conflict resolution since October 1992.</p>
             </div>
             <div class="footer-col">
               <h4 data-i18n="footer_journal">Journal</h4>
               <ul>
-                <li><a href="e-paper.html" data-i18n="nav_archive">All Issues & Archive</a></li>
-                <li><a href="reader.html?issue=december-2026" data-i18n="nav_flipbook">Flip-book Reader</a></li>
-                <li><a href="judgments.html" data-i18n="nav_judgments">Judgments</a></li>
-                <li><a href="human-rights.html" data-i18n="nav_rights">Human Rights</a></li>
-                <li><a href="acts-rules.html" data-i18n="nav_acts">Acts & Rules</a></li>
+                <li><a href="/e-paper" data-i18n="nav_archive">All Issues &amp; Archive</a></li>
+                <li><a href="/reader?issue=december-2026" data-i18n="nav_flipbook">Flip-book Reader</a></li>
+                <li><a href="/judgments" data-i18n="nav_judgments">Judgments</a></li>
+                <li><a href="/human-rights" data-i18n="nav_rights">Human Rights</a></li>
+                <li><a href="/acts-rules" data-i18n="nav_acts">Acts &amp; Rules</a></li>
               </ul>
             </div>
             <div class="footer-col">
               <h4 data-i18n="footer_org">Institution</h4>
               <ul>
-                <li><a href="about.html" data-i18n="nav_about_us">About Us</a></li>
-                <li><a href="editor-profile.html" data-i18n="nav_editor">Editor Profile</a></li>
-                <li><a href="editorial-board.html" data-i18n="nav_board">Editorial Board</a></li>
-                <li><a href="legal-aid.html" data-i18n="nav_legalaid">Legal Aid</a></li>
-                <li><a href="projects.html" data-i18n="nav_projects">Projects & Reports</a></li>
+                <li><a href="/about" data-i18n="nav_about_us">About Us</a></li>
+                <li><a href="/editor-profile" data-i18n="nav_editor">Editor Profile</a></li>
+                <li><a href="/editorial-board" data-i18n="nav_board">Editorial Board</a></li>
+                <li><a href="/legal-aid" data-i18n="nav_legalaid">Legal Aid</a></li>
+                <li><a href="/projects" data-i18n="nav_projects">Projects &amp; Reports</a></li>
               </ul>
             </div>
             <div class="footer-col">
               <h4 data-i18n="footer_connect">Connect</h4>
               <ul>
-                <li><a href="subscribe.html" data-i18n="nav_subscribe">Subscribe</a></li>
-                <li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>
-                <li><a href="ad-tariff.html" data-i18n="nav_ad">AD Tariff</a></li>
-                <li><a href="careers.html" data-i18n="nav_careers">Careers</a></li>
-                <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="/subscribe" data-i18n="nav_subscribe">Subscribe</a></li>
+                <li><a href="/donate" data-i18n="nav_donate">Donate</a></li>
+                <li><a href="/ad-tariff" data-i18n="nav_ad">AD Tariff</a></li>
+                <li><a href="/careers" data-i18n="nav_careers">Careers</a></li>
+                <li><a href="/contact" data-i18n="nav_contact">Contact</a></li>
               </ul>
             </div>
           </div>
           <div class="footer-bottom">
             <div class="footer-copy" data-i18n="footer_copy">© 2026 SENGOL — ALL RIGHTS RESERVED</div>
             <div class="footer-links">
-              <a href="e-paper.html" data-i18n="nav_archive_short">Archive</a>
-              <a href="links.html" data-i18n="nav_links">Useful Links</a>
-              <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
-              <a href="contact.html" data-i18n="nav_contact">Contact</a>
+              <a href="/e-paper" data-i18n="nav_archive_short">Archive</a>
+              <a href="/links" data-i18n="nav_links">Useful Links</a>
+              <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
+              <a href="/contact" data-i18n="nav_contact">Contact</a>
             </div>
           </div>
         </div>
@@ -196,7 +260,18 @@
   /* 2. TRANSLATION DICTIONARY (EN / TA) */
   const baseTranslations = {
     en: {
-      menu_title: "MENU",
+      brand_title: "SENGOL",
+      brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
+      meta_issue: "E-Magazine • Est. 1992 · Issue 12",
+      sidebar_index: "Publication Index",
+      btn_search: "Search",
+      btn_menu: "Menu",
+      btn_close: "Close",
+      btn_close_esc: "Close [ESC]",
+      search_header: "Sengol • Search",
+      search_placeholder: "Search sections, judgments, acts, e-paper...",
+      search_hint: "Type a keyword to jump to any section (e.g., Judgments, Reader, Subscribe, Legal Aid).",
+      search_empty: "No matching sections found.",
       nav_home: "Home",
       nav_about: "About",
       nav_about_us: "About Us",
@@ -232,7 +307,18 @@
       countries: "8+ Countries in circulation"
     },
     ta: {
-      menu_title: "பட்டியல்",
+      brand_title: "செங்கோல்",
+      brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
+      meta_issue: "மின்னிதழ் • நிறுவப்பட்டது 1992 · இதழ் 12",
+      sidebar_index: "பொருளடக்கம்",
+      btn_search: "தேடுக",
+      btn_menu: "பட்டியல்",
+      btn_close: "மூடு",
+      btn_close_esc: "மூடு [ESC]",
+      search_header: "செங்கோல் • தேடுக",
+      search_placeholder: "பகுதிகள், தீர்ப்புகள், சட்டங்கள், மின்னிதழ்...",
+      search_hint: "விரைவாகச் செல்ல ஒரு வார்த்தையை உள்ளிடவும் (எ.கா: தீர்ப்புகள், சந்தா, சட்ட உதவி).",
+      search_empty: "பொருத்தமான பகுதிகள் எதுவும் கிடைக்கவில்லை.",
       nav_home: "முகப்பு",
       nav_about: "எங்களைப் பற்றி",
       nav_about_us: "நிறுவனம் பற்றி",
@@ -288,24 +374,25 @@
         themeLabel.textContent = 'Light';
       }
     }
-    localStorage.setItem('sengol-theme', theme);
+    try { localStorage.setItem('sengol-theme', theme); } catch (e) {}
   }
 
-  const savedTheme = localStorage.getItem('sengol-theme');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('sengol-theme'); } catch (e) {}
   const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   applyTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
   }
 
   /* 4. LANGUAGE TOGGLE */
   const langToggle = document.getElementById('langToggle');
   const langLabel = document.getElementById('langLabel');
-  let currentLang = localStorage.getItem('sengol-lang') || 'en';
+  let currentLang = 'en';
+  try { currentLang = localStorage.getItem('sengol-lang') || 'en'; } catch (e) {}
 
   function getTranslation(lang, key) {
     if (window.PAGE_I18N && window.PAGE_I18N[lang] && window.PAGE_I18N[lang][key]) {
@@ -318,27 +405,25 @@
   }
 
   function applyLanguage(lang) {
-    currentLang = lang;
+    currentLang = lang === 'ta' ? 'ta' : 'en';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      const val = getTranslation(lang, key);
+      const val = getTranslation(currentLang, key);
       if (val) el.innerHTML = val;
     });
-    if (langLabel) langLabel.textContent = lang === 'en' ? 'தமிழ்' : 'EN';
-    document.documentElement.setAttribute('lang', lang === 'ta' ? 'ta' : 'en');
-    localStorage.setItem('sengol-lang', lang);
-    document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang } }));
+    if (langLabel) langLabel.textContent = currentLang === 'en' ? 'தமிழ்' : 'EN';
+    html.setAttribute('lang', currentLang);
+    html.setAttribute('data-lang', currentLang);
+    try { localStorage.setItem('sengol-lang', currentLang); } catch (e) {}
+
+    const gInput = document.getElementById('globalSearchInput');
+    if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
+    renderSearchResults(gInput ? gInput.value : '');
+
+    document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang: currentLang } }));
   }
 
-  applyLanguage(currentLang);
-
-  if (langToggle) {
-    langToggle.addEventListener('click', () => {
-      applyLanguage(currentLang === 'en' ? 'ta' : 'en');
-    });
-  }
-
-  /* 5. SIDEBAR MENU */
+  /* 5. SIDEBAR DRAWER */
   const sidebar = document.getElementById('sidebar');
   const sidebarOverlay = document.getElementById('sidebarOverlay');
   const menuOpen = document.getElementById('menuOpen');
@@ -362,11 +447,108 @@
   if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
   if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
 
+  /* 6. FULL-SCREEN SEARCH OVERLAY */
+  const SEARCH_INDEX = [
+    { url: '/', key: 'nav_home', kw: 'home mugappu quote sengol முகப்பு மேற்கோள்' },
+    { url: '/e-paper', key: 'nav_archive', kw: 'e-paper archive issues monthly மின்னிதழ் காப்பகம் இதழ்கள்' },
+    { url: '/reader?issue=december-2026', key: 'nav_flipbook', kw: 'flip-book reader magazine புத்தகப் பார்வை வாசிப்பாளர்' },
+    { url: '/judgments', key: 'nav_judgments', kw: 'judgments supreme court high court madras தீர்ப்புகள் உச்ச நீதிமன்றம்' },
+    { url: '/human-rights', key: 'nav_rights', kw: 'human rights liberties labour மனித உரிமைகள்' },
+    { url: '/acts-rules', key: 'nav_acts', kw: 'acts rules bnss bsa mediation சட்டங்கள் விதிகள்' },
+    { url: '/legal-aid', key: 'nav_legalaid', kw: 'legal aid nalsa helpline 15100 சட்ட உதவி' },
+    { url: '/about', key: 'nav_about_us', kw: 'about us mission 1992 museum theatre எங்களைப் பற்றி' },
+    { url: '/editor-profile', key: 'nav_editor', kw: 'editor profile founder ஆசிரியர் சுயவிவரம்' },
+    { url: '/editorial-board', key: 'nav_board', kw: 'editorial board team ஆசிரியர் குழு' },
+    { url: '/projects', key: 'nav_projects', kw: 'projects reports lexicon camps திட்டங்கள் அறிக்கைகள்' },
+    { url: '/gallery', key: 'nav_gallery', kw: 'gallery photos awards புகைப்படத் தொகுப்பு' },
+    { url: '/ad-tariff', key: 'nav_ad', kw: 'ad tariff advertisement rates விளம்பர கட்டணம்' },
+    { url: '/careers', key: 'nav_careers', kw: 'careers jobs internship வேலைவாய்ப்பு' },
+    { url: '/donate', key: 'nav_donate', kw: 'donate support contribution நன்கொடை' },
+    { url: '/links', key: 'nav_links', kw: 'useful links sci ecourts indiacode இணைப்புகள்' },
+    { url: '/subscribe', key: 'nav_subscribe', kw: 'subscribe print magazine yearly life patron சந்தா' },
+    { url: '/contact', key: 'nav_contact', kw: 'contact email chennai office தொடர்பு மின்னஞ்சல்' },
+    { url: '/privacy', key: 'footer_privacy', kw: 'privacy policy disclaimer தனியுரிமை' }
+  ];
+
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchOpenBtn = document.getElementById('searchOpenBtn');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const globalSearchForm = document.getElementById('globalSearchForm');
+  const globalSearchInput = document.getElementById('globalSearchInput');
+  const globalSearchResults = document.getElementById('globalSearchResults');
+
+  function renderSearchResults(query) {
+    if (!globalSearchResults) return;
+    const q = (query || '').trim().toLowerCase();
+    const dict = baseTranslations[currentLang];
+    if (!q) {
+      globalSearchResults.innerHTML = `<p style="padding:1.2rem 0; font-size:0.9rem;">${dict.search_hint}</p>`;
+      return;
+    }
+    const matches = SEARCH_INDEX.filter((item) => {
+      const title = (dict[item.key] || '').toLowerCase();
+      return title.includes(q) || item.kw.toLowerCase().includes(q);
+    });
+    if (!matches.length) {
+      globalSearchResults.innerHTML = `<p style="padding:1.2rem 0; font-size:0.9rem;">${dict.search_empty}</p>`;
+      return;
+    }
+    globalSearchResults.innerHTML = matches.map((m) => `
+      <a href="${m.url}" class="search-result-item">
+        <span style="font-size:1.1rem; font-weight:500;">${dict[m.key]}</span>
+        <span style="font-size:0.8rem; color:var(--text-muted);">→</span>
+      </a>
+    `).join('');
+  }
+
+  function openSearch() {
+    if (!searchOverlay) return;
+    closeSidebar();
+    searchOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderSearchResults(globalSearchInput ? globalSearchInput.value : '');
+    setTimeout(() => { if (globalSearchInput) globalSearchInput.focus(); }, 50);
+  }
+
+  function closeSearch() {
+    if (!searchOverlay) return;
+    searchOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (searchOpenBtn) searchOpenBtn.addEventListener('click', openSearch);
+  if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
+  if (searchOverlay) {
+    searchOverlay.addEventListener('click', (e) => {
+      if (e.target === searchOverlay) closeSearch();
+    });
+  }
+  if (globalSearchInput) {
+    globalSearchInput.addEventListener('input', () => renderSearchResults(globalSearchInput.value));
+  }
+  if (globalSearchForm) {
+    globalSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderSearchResults(globalSearchInput ? globalSearchInput.value : '');
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSidebar();
+    if (e.key === 'Escape') {
+      closeSidebar();
+      closeSearch();
+    }
   });
 
-  /* 6. GENERIC FORM HANDLER (Newsletter, Subscribe, Contact, Donate, Legal Aid) */
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ta' : 'en');
+    });
+  }
+
+  applyLanguage(currentLang);
+
+  /* 7. GENERIC FORM HANDLER */
   document.querySelectorAll('form[data-sengol-form]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -380,4 +562,20 @@
       form.reset();
     });
   });
+
+  /* 8. MODERN CLIPBOARD COPY HELPER */
+  window.sengolCopyText = function (text, feedbackEl) {
+    const done = (ok) => {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = ok
+        ? (currentLang === 'ta' ? 'மின்னஞ்சல் முகவரி நகலெடுக்கப்பட்டது.' : 'Copied to clipboard.')
+        : (currentLang === 'ta' ? 'நகலெடுக்க முடியவில்லை.' : 'Unable to copy.');
+      setTimeout(() => { feedbackEl.textContent = ''; }, 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(false));
+    } else {
+      done(false);
+    }
+  };
 })();
