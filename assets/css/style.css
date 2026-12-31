@@ -220,7 +220,17 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.48rem 0;
+  padding: 0.4rem 0;
+}
+
+.meta-lang-btn {
+  height: 1.75rem !important;
+  padding: 0.2rem 0.65rem !important;
+  font-size: 0.68rem !important;
+}
+
+.meta-lang-btn span {
+  display: inline !important;
 }
 
 .meta-strip-active {

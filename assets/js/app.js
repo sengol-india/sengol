@@ -31,8 +31,11 @@
       headerTarget.innerHTML = `
         <div class="meta-strip">
           <div class="container meta-strip-inner">
-            <span data-i18n="meta_issue">மின்னிதழ் • விரைவில்</span>
             <span id="current-section-indicator" class="meta-strip-active" data-i18n="${PAGE_INDICATOR_MAP[CURRENT_SLUG] || 'nav_home'}">முகப்பு</span>
+            <button class="icon-btn meta-lang-btn" id="langToggle" type="button" aria-label="Switch Language" title="Switch Language">
+              <i class="fas fa-language"></i>
+              <span id="langLabel">EN</span>
+            </button>
           </div>
         </div>
 
@@ -49,10 +52,6 @@
             </a>
 
             <div class="nav-controls">
-              <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language" title="Switch Language">
-                <i class="fas fa-language"></i>
-                <span id="langLabel">EN</span>
-              </button>
               <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search Articles &amp; News">
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
