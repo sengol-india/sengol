@@ -47,14 +47,6 @@
             </a>
 
             <div class="nav-controls">
-              <button class="icon-btn" id="langToggle" type="button" title="Switch Language">
-                <i class="fas fa-language"></i>
-                <span id="langLabel">EN</span>
-              </button>
-              <button class="icon-btn" id="themeToggle" type="button" title="Toggle Theme">
-                <i class="fas fa-sun" id="themeIcon"></i>
-                <span id="themeLabel">ஒளி</span>
-              </button>
               <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search">
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
@@ -91,9 +83,27 @@
               <a href="/contact" class="${isActive('contact')}"><span class="sidebar-nav-left"><span class="sidebar-num">05</span><span data-i18n="nav_contact">தொடர்பு கொள்க</span></span><span>→</span></a>
             </nav>
           </div>
-          <div class="sidebar-footer">
-            <span data-i18n="meta_issue">மின்னிதழ் • இதழ் 01</span>
-            <span style="color:var(--text);" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+          <div class="sidebar-bottom">
+            <div class="sidebar-controls">
+              <div class="sidebar-control-group">
+                <span class="sidebar-control-label" data-i18n="sidebar_lang_label">மொழி / Language</span>
+                <div class="sidebar-seg">
+                  <button type="button" id="sidebarLangTa" class="sidebar-seg-btn">தமிழ்</button>
+                  <button type="button" id="sidebarLangEn" class="sidebar-seg-btn">English</button>
+                </div>
+              </div>
+              <div class="sidebar-control-group">
+                <span class="sidebar-control-label" data-i18n="sidebar_theme_label">வண்ண அமைப்பு / Theme</span>
+                <div class="sidebar-seg">
+                  <button type="button" id="sidebarThemeDark" class="sidebar-seg-btn" data-i18n="theme_dark">இருள்</button>
+                  <button type="button" id="sidebarThemeLight" class="sidebar-seg-btn" data-i18n="theme_light">ஒளி</button>
+                </div>
+              </div>
+            </div>
+            <div class="sidebar-footer">
+              <span data-i18n="meta_issue">மின்னிதழ் • இதழ் 01</span>
+              <span style="color:var(--text);" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+            </div>
           </div>
         </aside>
 
@@ -145,8 +155,10 @@
       btn_menu: "பட்டியல்",
       btn_close: "மூடு",
       btn_close_esc: "மூடு [ESC]",
-      theme_to_light: "ஒளி",
-      theme_to_dark: "இருள்",
+      sidebar_lang_label: "மொழி / Language",
+      sidebar_theme_label: "வண்ண அமைப்பு / Theme",
+      theme_dark: "இருள்",
+      theme_light: "ஒளி",
       search_header: "செங்கோல் • தேடுக",
       search_placeholder: "பகுதிகள், ஆசிரியர், கட்டுரைகள், செய்திகள்...",
       search_hint: "விரைவாகச் செல்ல ஒரு வார்த்தையை உள்ளிடவும் (எ.கா: ஆசிரியர், கட்டுரைகள், செய்திகள், தொடர்பு).",
@@ -167,8 +179,10 @@
       btn_menu: "Menu",
       btn_close: "Close",
       btn_close_esc: "Close [ESC]",
-      theme_to_light: "Light",
-      theme_to_dark: "Dark",
+      sidebar_lang_label: "Language / மொழி",
+      sidebar_theme_label: "Theme / வண்ண அமைப்பு",
+      theme_dark: "Dark",
+      theme_light: "Light",
       search_header: "Sengol • Search",
       search_placeholder: "Search sections, editor, articles, news...",
       search_hint: "Enter a keyword to jump to a section (e.g., Editor, Articles, News, Contact).",
@@ -184,21 +198,19 @@
 
   renderLayout();
 
-  /* THEME TOGGLE */
+  /* THEME TOGGLE (SIDEBAR) */
   const html = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-  const themeLabel = document.getElementById('themeLabel');
+  const sidebarThemeDark = document.getElementById('sidebarThemeDark');
+  const sidebarThemeLight = document.getElementById('sidebarThemeLight');
   let currentLang = 'ta';
   try { currentLang = localStorage.getItem('sengol_lang') || 'ta'; } catch (e) {}
 
   function applyTheme(theme) {
     const mode = theme === 'light' ? 'light' : 'dark';
     html.setAttribute('data-theme', mode);
-    if (themeIcon && themeLabel) {
-      themeIcon.className = mode === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-      const dict = baseTranslations[currentLang];
-      themeLabel.textContent = mode === 'dark' ? dict.theme_to_light : dict.theme_to_dark;
+    if (sidebarThemeDark && sidebarThemeLight) {
+      sidebarThemeDark.classList.toggle('active', mode === 'dark');
+      sidebarThemeLight.classList.toggle('active', mode === 'light');
     }
     try { localStorage.setItem('sengol_theme', mode); } catch (e) {}
   }
@@ -207,15 +219,12 @@
   try { savedTheme = localStorage.getItem('sengol_theme') || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-  }
+  if (sidebarThemeDark) sidebarThemeDark.addEventListener('click', () => applyTheme('dark'));
+  if (sidebarThemeLight) sidebarThemeLight.addEventListener('click', () => applyTheme('light'));
 
-  /* LANGUAGE TOGGLE */
-  const langToggle = document.getElementById('langToggle');
-  const langLabel = document.getElementById('langLabel');
+  /* LANGUAGE TOGGLE (SIDEBAR) */
+  const sidebarLangTa = document.getElementById('sidebarLangTa');
+  const sidebarLangEn = document.getElementById('sidebarLangEn');
 
   function getTranslation(lang, key) {
     if (window.PAGE_I18N && window.PAGE_I18N[lang] && window.PAGE_I18N[lang][key]) {
@@ -234,13 +243,13 @@
       const val = getTranslation(currentLang, key);
       if (val) el.innerHTML = val;
     });
-    if (langLabel) langLabel.textContent = currentLang === 'ta' ? 'EN' : 'தமிழ்';
+    if (sidebarLangTa && sidebarLangEn) {
+      sidebarLangTa.classList.toggle('active', currentLang === 'ta');
+      sidebarLangEn.classList.toggle('active', currentLang === 'en');
+    }
     html.setAttribute('lang', currentLang);
     html.setAttribute('data-lang', currentLang);
     try { localStorage.setItem('sengol_lang', currentLang); } catch (e) {}
-
-    // Refresh theme label in active language
-    applyTheme(html.getAttribute('data-theme') || 'dark');
 
     const gInput = document.getElementById('globalSearchInput');
     if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
@@ -352,11 +361,8 @@
     }
   });
 
-  if (langToggle) {
-    langToggle.addEventListener('click', () => {
-      applyLanguage(currentLang === 'ta' ? 'en' : 'ta');
-    });
-  }
+  if (sidebarLangTa) sidebarLangTa.addEventListener('click', () => applyLanguage('ta'));
+  if (sidebarLangEn) sidebarLangEn.addEventListener('click', () => applyLanguage('en'));
 
   applyLanguage(currentLang);
 

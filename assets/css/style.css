@@ -567,18 +567,69 @@ html[data-lang="ta"] .logo-title {
   color: var(--text-dim);
 }
 
-.sidebar-footer {
+.sidebar-bottom {
   flex-shrink: 0;
-  padding: 1.15rem 1.5rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border);
   background: var(--surface);
+}
+
+.sidebar-controls {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar-control-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sidebar-seg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+}
+
+.sidebar-seg-btn {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  padding: 0.52rem 0.6rem;
+  font-size: 0.74rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-seg-btn + .sidebar-seg-btn {
+  border-left: 1px solid var(--border);
+}
+
+.sidebar-seg-btn.active {
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 /* ===== FULL-SCREEN SEARCH OVERLAY ===== */
