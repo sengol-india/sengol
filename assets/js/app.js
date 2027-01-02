@@ -32,36 +32,34 @@
         <div class="meta-strip">
           <div class="container meta-strip-inner">
             <span id="current-section-indicator" class="meta-strip-active" data-i18n="${PAGE_INDICATOR_MAP[CURRENT_SLUG] || 'nav_home'}">முகப்பு</span>
-            <button class="icon-btn meta-lang-btn" id="langToggle" type="button" aria-label="Switch Language" title="Switch Language">
-              <i class="fas fa-language"></i>
-              <span id="langLabel">EN</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="container">
-          <nav class="navbar" aria-label="Masthead">
-            <a href="/" class="logo" aria-label="Sengol Home">
-              <span class="logo-icon">
-                <img src="/assets/images/logo.png" alt="Sengol Logo">
-              </span>
-              <span class="logo-text">
-                <span class="logo-title" data-i18n="brand_title">செங்கோல்</span>
-                <span class="logo-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
-              </span>
-            </a>
-
             <div class="nav-controls">
-              <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search Articles &amp; News">
+              <button class="icon-btn meta-ctrl-btn" id="langToggle" type="button" aria-label="Switch Language" title="Switch Language">
+                <i class="fas fa-language"></i>
+                <span id="langLabel">EN</span>
+              </button>
+              <button class="icon-btn meta-ctrl-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search Articles &amp; News">
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
               </button>
-              <button class="menu-btn-solid" id="menuOpen" type="button" aria-label="Open menu">
+              <button class="menu-btn-solid meta-ctrl-btn" id="menuOpen" type="button" aria-label="Open menu">
                 <i class="fas fa-bars"></i>
                 <span data-i18n="btn_menu">பட்டியல்</span>
               </button>
             </div>
-          </nav>
+          </div>
+        </div>
+
+        <div class="container masthead-wrap">
+          <a href="/" class="masthead-box" aria-label="Sengol Home">
+            <span class="masthead-logo">
+              <img src="/assets/images/logo.png" alt="Sengol Logo">
+            </span>
+            <span class="masthead-titles">
+              <span class="masthead-title" data-i18n="brand_title">செங்கோல்</span>
+              <span class="masthead-subtitle" data-i18n="brand_subtitle">மின்னிதழ்</span>
+              <span class="masthead-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+            </span>
+          </a>
         </div>
       `;
     }
@@ -164,6 +162,7 @@
   const baseTranslations = {
     ta: {
       brand_title: "செங்கோல்",
+      brand_subtitle: "மின்னிதழ்",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
       meta_issue: "மின்னிதழ் • விரைவில்",
       sidebar_index: "பொருளடக்கம்",
@@ -189,6 +188,7 @@
     },
     en: {
       brand_title: "Sengol",
+      brand_subtitle: "E-Magazine",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
       meta_issue: "E-Magazine • Coming Soon",
       sidebar_index: "Publication Index",
