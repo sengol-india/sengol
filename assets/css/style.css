@@ -189,14 +189,12 @@ a {
   font-size: 0.72rem;
 }
 
-/* ===== HEADER (NON-FLOATING, COMPACT, THEME-AWARE) ===== */
-.site-header {
-  position: relative;
-  background: var(--bg);
-  border-bottom: 1.5px solid var(--crimson);
-}
-
+/* ===== FLOATING STICKY TOP BAR ===== */
 .meta-strip {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -251,33 +249,40 @@ a {
   border-color: var(--invert-bg);
 }
 
-/* TIER 1: COMPACT CENTERED MASTHEAD BOX */
+.mobile-menu-btn {
+  display: none;
+}
+
+/* ===== HEADER (NON-FLOATING, UNBOXED CENTERED MASTHEAD) ===== */
+.site-header {
+  position: relative;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
 .masthead-wrap {
   display: flex;
   justify-content: center;
-  padding: 0.8rem 0 0.55rem;
+  padding: 1.35rem 0 0.95rem;
 }
 
-.masthead-box {
+.masthead-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
-  background: var(--masthead-bg);
-  color: var(--masthead-fg);
-  border: 3px double var(--border-strong);
-  padding: 0.58rem 1.45rem;
+  gap: 1.05rem;
+  color: var(--text);
   max-width: 100%;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
-.masthead-box:hover {
-  border-color: var(--gold);
+.masthead-lockup:hover {
+  opacity: 0.88;
 }
 
 .masthead-logo {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.15rem;
+  height: 3.15rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -285,7 +290,7 @@ a {
   border-radius: 50%;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
 }
 
 .masthead-logo img {
@@ -306,9 +311,9 @@ a {
 
 .masthead-title {
   font-family: 'Bebas Neue', 'Noto Sans Tamil', sans-serif;
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  line-height: 1;
-  letter-spacing: 0.05em;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 0.98;
+  letter-spacing: 0.04em;
   color: var(--gold);
   font-weight: 700;
   white-space: nowrap;
@@ -316,18 +321,18 @@ a {
 
 html[data-lang="ta"] .masthead-title {
   font-family: 'Noto Sans Tamil', 'Bebas Neue', sans-serif;
-  font-size: clamp(1.18rem, 1.9vw, 1.52rem);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
   line-height: 1.18;
   letter-spacing: 0;
 }
 
 .masthead-subtitle {
   font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
-  font-size: 0.64rem;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-top: 0.12rem;
+  margin-top: 0.18rem;
 }
 
 /* TIER 2: TAGLINE & LIVE DATE BAR */
@@ -337,8 +342,120 @@ html[data-lang="ta"] .masthead-title {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-  padding: 0.45rem 0 0.65rem;
+  padding: 0.55rem 0 0.75rem;
   border-top: 1px solid var(--border);
+}
+
+/* DESKTOP MENU BAR BELOW TITLE (HIDDEN ON MOBILE) */
+.desktop-nav-wrap {
+  padding-bottom: 1rem;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  border: 1.5px solid var(--crimson);
+  background: var(--surface);
+  padding: 0.35rem 0.9rem;
+}
+
+.desktop-nav-link {
+  padding: 0.45rem 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.desktop-nav-link:hover {
+  color: var(--text);
+}
+
+.desktop-nav-link.active {
+  color: var(--text);
+  border-bottom-color: var(--crimson);
+  font-weight: 500;
+}
+
+/* MOBILE HAMBURGER DRAWER */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.mobile-drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  max-width: 85vw;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-drawer-title {
+  font-family: 'Noto Sans Tamil', 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer-links a {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mobile-drawer-links a:hover,
+.mobile-drawer-links a.active {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.mobile-drawer-links a.active {
+  border-left-color: var(--crimson);
 }
 
 .tier2-tagline {
@@ -757,6 +874,15 @@ html[data-lang="ta"] .masthead-title {
   }
 }
 
+@media (max-width: 768px) {
+  .desktop-nav-wrap {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 0 1rem;
@@ -765,15 +891,14 @@ html[data-lang="ta"] .masthead-title {
     padding: 2.2rem 0;
   }
   .masthead-wrap {
-    padding: 0.65rem 0 0.45rem;
+    padding: 1rem 0 0.7rem;
   }
-  .masthead-box {
-    padding: 0.48rem 1.1rem;
-    gap: 0.72rem;
+  .masthead-lockup {
+    gap: 0.8rem;
   }
   .masthead-logo {
-    width: 2.15rem;
-    height: 2.15rem;
+    width: 2.55rem;
+    height: 2.55rem;
   }
   .tier2-bar {
     flex-direction: column;

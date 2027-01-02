@@ -1,6 +1,7 @@
 /* ============================================================
-   SENGOL (செங்கோல்) · 4-Tier Classical Broadsheet System
-   Non-Floating Header · No Sidebar · Articles & News Search
+   SENGOL (செங்கோல்) · Classical Broadsheet System
+   Floating Top Bar · Unboxed Centered Masthead
+   Desktop Horizontal Menu · Mobile Hamburger Drawer
    ============================================================ */
 
 (function () {
@@ -21,12 +22,13 @@
 
   function renderLayout() {
     const headerTarget = document.getElementById('siteHeader');
-    const searchHost = document.getElementById('siteSidebar');
+    const overlayHost = document.getElementById('siteSidebar');
     const footerTarget = document.getElementById('siteFooter');
 
     if (headerTarget) {
       headerTarget.className = 'site-header';
-      headerTarget.innerHTML = `
+      headerTarget.insertAdjacentHTML('beforebegin', `
+        <!-- Floating Sticky Top Utility Bar -->
         <div class="meta-strip">
           <div class="container meta-strip-inner">
             <span id="current-section-indicator" class="meta-strip-active" data-i18n="${PAGE_INDICATOR_MAP[CURRENT_SLUG] || 'nav_home'}">முகப்பு</span>
@@ -43,13 +45,18 @@
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
               </button>
+              <button class="icon-btn meta-ctrl-btn mobile-menu-btn" id="mobileMenuOpen" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+              </button>
             </div>
           </div>
         </div>
+      `);
 
-        <!-- Tier 1: Centered Masthead Box -->
+      headerTarget.innerHTML = `
+        <!-- Centered Unboxed Editorial Masthead -->
         <div class="container masthead-wrap">
-          <a href="/" class="masthead-box" aria-label="Sengol Home">
+          <a href="/" class="masthead-lockup" aria-label="Sengol Home">
             <span class="masthead-logo">
               <img src="/assets/images/logo.png" alt="Sengol Logo">
             </span>
@@ -60,18 +67,48 @@
           </a>
         </div>
 
-        <!-- Tier 2: Tagline & Live Chennai Date -->
+        <!-- Tagline & Live Chennai Date Strip -->
         <div class="container">
           <div class="tier2-bar">
             <span class="tier2-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
             <span class="tier2-date"><i class="far fa-calendar-alt"></i> <span id="liveDateText"></span></span>
           </div>
         </div>
+
+        <!-- Desktop Menu Bar Below Title (Hidden on Mobile, Replaced by Hamburger) -->
+        <div class="container desktop-nav-wrap">
+          <nav class="desktop-nav" aria-label="Primary Navigation">
+            <a href="/" class="desktop-nav-link ${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
+            <a href="/about" class="desktop-nav-link ${isActive('about')}" data-i18n="nav_about">எங்களைப் பற்றி</a>
+            <a href="/articles" class="desktop-nav-link ${isActive('articles')}" data-i18n="nav_articles">கட்டுரைகள்</a>
+            <a href="/news" class="desktop-nav-link ${isActive('news')}" data-i18n="nav_news">செய்திகள்</a>
+            <a href="/contact" class="desktop-nav-link ${isActive('contact')}" data-i18n="nav_contact">தொடர்பு கொள்க</a>
+          </nav>
+        </div>
       `;
     }
 
-    if (searchHost) {
-      searchHost.innerHTML = `
+    if (overlayHost) {
+      overlayHost.innerHTML = `
+        <!-- Mobile Navigation Drawer (Shown Only via Mobile Hamburger) -->
+        <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+        <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+          <div class="mobile-drawer-head">
+            <span class="mobile-drawer-title" data-i18n="brand_title">செங்கோல்</span>
+            <button class="icon-btn" id="mobileMenuClose" type="button" aria-label="Close Menu">
+              <i class="fas fa-times"></i> <span data-i18n="btn_close">மூடு</span>
+            </button>
+          </div>
+          <div class="mobile-drawer-links">
+            <a href="/" class="${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
+            <a href="/about" class="${isActive('about')}" data-i18n="nav_about">எங்களைப் பற்றி</a>
+            <a href="/articles" class="${isActive('articles')}" data-i18n="nav_articles">கட்டுரைகள்</a>
+            <a href="/news" class="${isActive('news')}" data-i18n="nav_news">செய்திகள்</a>
+            <a href="/contact" class="${isActive('contact')}" data-i18n="nav_contact">தொடர்பு கொள்க</a>
+          </div>
+        </nav>
+
+        <!-- Search Overlay (Articles & News Only) -->
         <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Articles and News">
           <div class="search-overlay-head">
             <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
@@ -94,7 +131,7 @@
       footerTarget.className = 'site-footer';
       footerTarget.innerHTML = `
         <div class="container">
-          <div class="footer-bottom" style="padding-top:0;">
+          <div class="footer-bottom">
             <div class="footer-copy" data-i18n="footer_copy">© 2027 செங்கோல் (Sengol) மின்னிதழ்</div>
             <div class="footer-links">
               <a href="/" class="${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
@@ -116,6 +153,7 @@
       brand_subtitle: "மின்னிதழ்",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
       btn_search: "தேடுக",
+      btn_close: "மூடு",
       btn_close_esc: "மூடு [ESC]",
       theme_dark: "இருள்",
       theme_light: "ஒளி",
@@ -135,6 +173,7 @@
       brand_subtitle: "E-Magazine",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
       btn_search: "Search",
+      btn_close: "Close",
       btn_close_esc: "Close [ESC]",
       theme_dark: "Dark",
       theme_light: "Light",
@@ -248,6 +287,32 @@
     });
   }
 
+  /* MOBILE HAMBURGER MENU */
+  const mobileMenuOpen = document.getElementById('mobileMenuOpen');
+  const mobileMenuClose = document.getElementById('mobileMenuClose');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+
+  function openMobileMenu() {
+    if (!mobileDrawer || !mobileDrawerOverlay) return;
+    mobileDrawer.classList.add('open');
+    mobileDrawerOverlay.classList.add('open');
+    if (mobileMenuOpen) mobileMenuOpen.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    if (!mobileDrawer || !mobileDrawerOverlay) return;
+    mobileDrawer.classList.remove('open');
+    mobileDrawerOverlay.classList.remove('open');
+    if (mobileMenuOpen) mobileMenuOpen.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (mobileMenuOpen) mobileMenuOpen.addEventListener('click', openMobileMenu);
+  if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+  if (mobileDrawerOverlay) mobileDrawerOverlay.addEventListener('click', closeMobileMenu);
+
   /* SEARCH OVERLAY — ONLY ARTICLES & NEWS */
   const EDITORIAL_SEARCH_INDEX = [
     {
@@ -310,6 +375,7 @@
 
   function openSearch() {
     if (!searchOverlay) return;
+    closeMobileMenu();
     searchOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     renderSearchResults(globalSearchInput ? globalSearchInput.value : '');
@@ -340,7 +406,10 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSearch();
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+      closeSearch();
+    }
   });
 
   applyLanguage(currentLang);
