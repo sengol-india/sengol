@@ -67,17 +67,6 @@
             <span class="tier2-date"><i class="far fa-calendar-alt"></i> <span id="liveDateText"></span></span>
           </div>
         </div>
-
-        <!-- Tier 3: Crimson-Outlined Navigation Menu -->
-        <div class="container tier3-nav-wrap">
-          <nav class="tier3-nav" aria-label="Primary Navigation">
-            <a href="/" class="tier3-link ${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
-            <a href="/about" class="tier3-link ${isActive('about')}" data-i18n="nav_about">எங்களைப் பற்றி</a>
-            <a href="/articles" class="tier3-link ${isActive('articles')}" data-i18n="nav_articles">கட்டுரைகள்</a>
-            <a href="/news" class="tier3-link ${isActive('news')}" data-i18n="nav_news">செய்திகள்</a>
-            <a href="/contact" class="tier3-link ${isActive('contact')}" data-i18n="nav_contact">தொடர்பு கொள்க</a>
-          </nav>
-        </div>
       `;
     }
 
@@ -108,11 +97,11 @@
           <div class="footer-bottom" style="padding-top:0;">
             <div class="footer-copy" data-i18n="footer_copy">© 2027 செங்கோல் (Sengol) மின்னிதழ்</div>
             <div class="footer-links">
-              <a href="/" data-i18n="nav_home">முகப்பு</a>
-              <a href="/about" data-i18n="nav_about">எங்களைப் பற்றி</a>
-              <a href="/articles" data-i18n="nav_articles">கட்டுரைகள்</a>
-              <a href="/news" data-i18n="nav_news">செய்திகள்</a>
-              <a href="/contact" data-i18n="nav_contact">தொடர்பு கொள்க</a>
+              <a href="/" class="${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
+              <a href="/about" class="${isActive('about')}" data-i18n="nav_about">எங்களைப் பற்றி</a>
+              <a href="/articles" class="${isActive('articles')}" data-i18n="nav_articles">கட்டுரைகள்</a>
+              <a href="/news" class="${isActive('news')}" data-i18n="nav_news">செய்திகள்</a>
+              <a href="/contact" class="${isActive('contact')}" data-i18n="nav_contact">தொடர்பு கொள்க</a>
             </div>
           </div>
         </div>

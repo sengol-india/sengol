@@ -60,28 +60,46 @@
       </div>
     </section>
 
-    <!-- Forthcoming Sections Strip -->
-    <section class="section container" style="padding-top:3rem; padding-bottom:3rem;">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.6rem;">
-        <p style="font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim);" data-i18n="home_upcoming_kicker">விரைவில் வெளியாகும் பகுதிகள்</p>
-        <span class="issue-badge" data-i18n="home_status_badge">தயாரிப்பில் • Coming Soon</span>
+    <!-- Publication Sections Directory -->
+    <section class="section container">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.4rem;">
+        <p style="font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim);" data-i18n="home_upcoming_kicker">இதழ் பகுதிகள்</p>
+        <span class="issue-badge" data-i18n="home_status_badge">தயாரிப்பில் • விரைவில்</span>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-4">
+        <a href="/about" class="card">
+          <div>
+            <div class="card-meta" data-i18n="home_about_meta">01 · நிறுவனம்</div>
+            <h3 data-i18n="nav_about">எங்களைப் பற்றி</h3>
+            <p data-i18n="home_about_desc">மின்னிதழின் நோக்கம், ஆசிரியர் அறிமுகம் மற்றும் ஆசிரியர் குழு விவரங்கள்.</p>
+          </div>
+          <span class="card-link"><span data-i18n="home_view_section">பகுதியைக் காண்க</span> <i class="fas fa-arrow-right"></i></span>
+        </a>
+
         <a href="/articles" class="card">
           <div>
-            <div class="card-meta" data-i18n="home_art_meta">03 · விரைவில்</div>
+            <div class="card-meta" data-i18n="home_art_meta">02 · விரைவில்</div>
             <h3 data-i18n="nav_articles">கட்டுரைகள்</h3>
-            <p data-i18n="home_art_desc">சட்டம், சமூகம் மற்றும் பண்பாடு சார்ந்த முதல் இதழ் ஆய்வுக் கட்டுரைகள் விரைவில் வெளியிடப்படும்.</p>
+            <p data-i18n="home_art_desc">சட்டம், சமூகம் மற்றும் பண்பாடு சார்ந்த ஆய்வுக் கட்டுரைகள் விரைவில் வெளியாகும்.</p>
           </div>
           <span class="card-link"><span data-i18n="home_view_section">பகுதியைக் காண்க</span> <i class="fas fa-arrow-right"></i></span>
         </a>
 
         <a href="/news" class="card">
           <div>
-            <div class="card-meta" data-i18n="home_news_meta">04 · விரைவில்</div>
+            <div class="card-meta" data-i18n="home_news_meta">03 · விரைவில்</div>
             <h3 data-i18n="nav_news">செய்திகள்</h3>
-            <p data-i18n="home_news_desc">சரிபார்க்கப்பட்ட முக்கிய நிகழ்வுகள் மற்றும் பொது நலச் செய்தித் தொகுப்புகள் விரைவில் வெளியிடப்படும்.</p>
+            <p data-i18n="home_news_desc">சரிபார்க்கப்பட்ட முக்கிய நிகழ்வுகள் மற்றும் பொது நலச் செய்திகள் விரைவில் வெளியாகும்.</p>
+          </div>
+          <span class="card-link"><span data-i18n="home_view_section">பகுதியைக் காண்க</span> <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <a href="/contact" class="card">
+          <div>
+            <div class="card-meta" data-i18n="home_contact_meta">04 · தொடர்பு</div>
+            <h3 data-i18n="nav_contact">தொடர்பு கொள்க</h3>
+            <p data-i18n="home_contact_desc">கட்டுரை சமர்ப்பிப்புகள், வாசகர் கருத்துகள் மற்றும் தொடர்பு விவரங்கள்.</p>
           </div>
           <span class="card-link"><span data-i18n="home_view_section">பகுதியைக் காண்க</span> <i class="fas fa-arrow-right"></i></span>
         </a>
@@ -105,12 +123,16 @@
         home_p1: "செங்கோல் என்பது சிந்தனைமிக்க கட்டுரைகள், சமூக விமர்சனங்கள் மற்றும் உண்மையான செய்திகளைத் தெளிவான வடிவமைப்பில் வழங்குவதற்காக உருவாக்கப்பட்ட ஒரு சுயாதீன மின்னிதழ் ஆகும். தகவல்களின் இரைச்சல் நிறைந்த இன்றைய டிஜிட்டல் உலகில், அமைதியான மற்றும் ஆழமான வாசிப்பு அனுபவத்தை மீண்டும் உருவாக்குவதே இதன் அடிப்படை நோக்கம்.",
         home_p2: "அரசியல், சட்டம், சமூகம், இலக்கியம் மற்றும் பண்பாடு சார்ந்த ஆய்வுக் கட்டுரைகளையும், முக்கியமான செய்தித் தொகுப்புகளையும் ஒரே தளத்தில் நேர்த்தியாகப் பதிவு செய்வதற்காக இந்த இணையதளம் அமைக்கப்பட்டுள்ளது. கருப்பு-வெள்ளை வடிவமைப்பு, வாசகரின் கவனத்தை அலங்காரங்களில் அல்லாமல் வார்த்தைகளிலும் கருத்துகளிலும் மட்டுமே நிலைநிறுத்துகிறது.",
         home_p3: "முதல் இதழுக்கான கட்டுரைகளும் செய்திகளும் தற்போது தயாராகி வருகின்றன. நேர்மையான பார்வையுடனும் பொறுப்புணர்வுடனும் தமிழ் இதழியல் மரபைத் தொடர்ந்து முன்னெடுக்கும் ஒரு டிஜிட்டல் தளமாகச் செங்கோல் செயல்படும்.",
-        home_upcoming_kicker: "விரைவில் வெளியாகும் பகுதிகள்",
+        home_upcoming_kicker: "இதழ் பகுதிகள்",
         home_status_badge: "தயாரிப்பில் • விரைவில்",
-        home_art_meta: "03 · விரைவில்",
-        home_art_desc: "சட்டம், சமூகம் மற்றும் பண்பாடு சார்ந்த முதல் இதழ் ஆய்வுக் கட்டுரைகள் விரைவில் வெளியிடப்படும்.",
-        home_news_meta: "04 · விரைவில்",
-        home_news_desc: "சரிபார்க்கப்பட்ட முக்கிய நிகழ்வுகள் மற்றும் பொது நலச் செய்தித் தொகுப்புகள் விரைவில் வெளியிடப்படும்.",
+        home_about_meta: "01 · நிறுவனம்",
+        home_about_desc: "மின்னிதழின் நோக்கம், ஆசிரியர் அறிமுகம் மற்றும் ஆசிரியர் குழு விவரங்கள்.",
+        home_art_meta: "02 · விரைவில்",
+        home_art_desc: "சட்டம், சமூகம் மற்றும் பண்பாடு சார்ந்த ஆய்வுக் கட்டுரைகள் விரைவில் வெளியாகும்.",
+        home_news_meta: "03 · விரைவில்",
+        home_news_desc: "சரிபார்க்கப்பட்ட முக்கிய நிகழ்வுகள் மற்றும் பொது நலச் செய்திகள் விரைவில் வெளியாகும்.",
+        home_contact_meta: "04 · தொடர்பு",
+        home_contact_desc: "கட்டுரை சமர்ப்பிப்புகள், வாசகர் கருத்துகள் மற்றும் தொடர்பு விவரங்கள்.",
         home_view_section: "பகுதியைக் காண்க"
       },
       en: {
@@ -125,12 +147,16 @@
         home_p1: "Sengol is an independent digital e-magazine created as a calm, serious, and uncluttered space for thoughtful essays, legal insight, social commentary, and verified news. In an era overwhelmed by digital noise, it returns to the fundamentals of journalism: disciplined typography, honest perspective, and focused reading.",
         home_p2: "This publication brings together research-driven articles on law, society, literature, and culture alongside timely news dispatches under one roof. Its strict monochrome aesthetic removes visual distraction so the reader’s attention remains solely on the words and ideas.",
         home_p3: "As the inaugural editions are being prepared, Sengol stands ready as a modern digital broadsheet—committed to clarity, integrity, and Tamil editorial voices.",
-        home_upcoming_kicker: "Forthcoming Sections",
+        home_upcoming_kicker: "Publication Sections",
         home_status_badge: "In Preparation • Coming Soon",
-        home_art_meta: "03 · Coming Soon",
-        home_art_desc: "Inaugural essays on law, society, and culture are currently in preparation and will be published soon.",
-        home_news_meta: "04 · Coming Soon",
-        home_news_desc: "Verified news dispatches and public-interest briefs will be published here shortly.",
+        home_about_meta: "01 · Publication",
+        home_about_desc: "Our editorial mission, Editor profile, and editorial team details.",
+        home_art_meta: "02 · Coming Soon",
+        home_art_desc: "Inaugural essays on law, society, and culture will be published soon.",
+        home_news_meta: "03 · Coming Soon",
+        home_news_desc: "Verified news dispatches and public-interest briefs coming shortly.",
+        home_contact_meta: "04 · Correspondence",
+        home_contact_desc: "Editorial correspondence, submissions, and contact details.",
         home_view_section: "View Section"
       }
     };
