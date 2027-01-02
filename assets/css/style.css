@@ -13,6 +13,8 @@ html[data-theme="dark"] {
   --text-dim: #686864;
   --border: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.42);
+  --gold: #d4af37;
+  --crimson: #c83232;
   --card-hover: rgba(255, 255, 255, 0.035);
   --invert-bg: #f4f4f2;
   --invert-fg: #0a0a0a;
@@ -32,6 +34,8 @@ html[data-theme="light"] {
   --text-dim: #787872;
   --border: rgba(0, 0, 0, 0.14);
   --border-strong: rgba(0, 0, 0, 0.42);
+  --gold: #9a7400;
+  --crimson: #b91c1c;
   --card-hover: rgba(0, 0, 0, 0.03);
   --invert-bg: #111111;
   --invert-fg: #f8f8f6;
@@ -198,11 +202,9 @@ a {
   font-size: 0.72rem;
 }
 
-/* ===== MASTHEAD HEADER & MICRO-STRIP ===== */
+/* ===== MASTHEAD HEADER (NON-FLOATING BROADSHEET HEADER) ===== */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 900;
+  position: relative;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -245,12 +247,13 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: clamp(1rem, 3vw, 2.2rem);
   background: #0a0a0a;
   color: #f4f4f2;
-  border: 4px double rgba(255, 255, 255, 0.9);
-  outline: 1px solid var(--border-strong);
-  padding: clamp(0.95rem, 2.4vw, 1.5rem) clamp(1.5rem, 4.5vw, 3.25rem);
+  border: 4px double rgba(255, 255, 255, 0.92);
+  outline: 1px solid rgba(212, 175, 55, 0.45);
+  outline-offset: -8px;
+  padding: clamp(1.1rem, 2.6vw, 1.7rem) clamp(1.6rem, 4.8vw, 3.5rem);
   max-width: 100%;
   transition: opacity 0.2s ease;
 }
@@ -351,14 +354,14 @@ html[data-lang="ta"] .masthead-title {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  border: 1.5px solid #c83232;
+  gap: 0.25rem 0.65rem;
+  border: 1.5px solid var(--crimson);
   background: var(--surface);
-  padding: 0.35rem 0.75rem;
+  padding: 0.38rem 0.85rem;
 }
 
 .tier3-link {
-  padding: 0.45rem 0.95rem;
+  padding: 0.48rem 1.05rem;
   font-size: 0.76rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -373,28 +376,29 @@ html[data-lang="ta"] .masthead-title {
 
 .tier3-link.active {
   color: var(--text);
-  border-bottom-color: #c83232;
+  border-bottom-color: var(--crimson);
   font-weight: 500;
 }
 
 /* ===== TIER 4: THIRUKKURAL FEATURE BLOCK ===== */
 .kural-block {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: 1.4fr 0.6fr;
   gap: 2.5rem;
   align-items: center;
   border: 1px solid var(--border);
-  border-left: 4px solid #d4af37;
+  border-left: 4px solid var(--gold);
   background: var(--surface);
   padding: 2.25rem 2.5rem;
   margin-bottom: 3rem;
 }
 
 .kural-eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #d4af37;
+  color: var(--gold);
+  font-weight: 500;
   margin-bottom: 1rem;
   display: flex;
   justify-content: space-between;
@@ -433,16 +437,20 @@ html[data-lang="ta"] .masthead-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
+  padding: 1.25rem;
+  border: 1px solid var(--border-strong);
   background: var(--bg);
   text-align: center;
 }
 
-.kural-portrait svg {
-  width: 120px;
-  height: 120px;
-  color: var(--text);
+.kural-portrait img {
+  width: 100%;
+  max-width: 185px;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
 }
 
 .kural-portrait-caption {
@@ -1104,8 +1112,8 @@ html[data-lang="ta"] .logo-title {
 
 /* ===== SUBPAGE HEADER ===== */
 .page-header {
-  padding: 3.2rem 0 2.8rem;
-  border-bottom: 1px solid var(--border-strong);
+  padding: 2.8rem 0 2.4rem;
+  border-bottom: 1px solid var(--crimson);
 }
 
 .breadcrumb {
@@ -1174,12 +1182,12 @@ html[data-lang="ta"] .logo-title {
 
 .issue-badge {
   display: inline-block;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--gold);
   padding: 0.35rem 0.95rem;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--gold);
 }
 
 .split {
@@ -1301,7 +1309,7 @@ html[data-lang="ta"] .logo-title {
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--gold);
   background: var(--surface);
 }
 
@@ -1595,12 +1603,12 @@ html[data-lang="ta"] .logo-title {
 
 .tag {
   display: inline-block;
-  border: 1px solid var(--border);
+  border: 1px solid var(--crimson);
   padding: 0.22rem 0.65rem;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--crimson);
   margin-bottom: 0.5rem;
 }
 
@@ -1626,6 +1634,7 @@ html[data-lang="ta"] .logo-title {
 
 .callout {
   border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
   background: var(--surface);
   padding: 1.8rem;
 }

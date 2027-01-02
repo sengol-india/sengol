@@ -1,8 +1,6 @@
 /* ============================================================
-   SENGOL (செங்கோல்) · 5-Tab Museum-Grade Monochrome E-Magazine
-   Header: Logo + Title/Tagline | Lang, Search, Menu
-   Sidebar: 5 Tabs + Site Settings (Theme & Translation Toggles)
-   Search: Articles & News Only
+   SENGOL (செங்கோல்) · 4-Tier Classical Broadsheet System
+   Non-Floating Header · No Sidebar · Articles & News Search
    ============================================================ */
 
 (function () {
@@ -23,7 +21,7 @@
 
   function renderLayout() {
     const headerTarget = document.getElementById('siteHeader');
-    const sidebarTarget = document.getElementById('siteSidebar');
+    const searchHost = document.getElementById('siteSidebar');
     const footerTarget = document.getElementById('siteFooter');
 
     if (headerTarget) {
@@ -37,18 +35,19 @@
                 <i class="fas fa-language"></i>
                 <span id="langLabel">EN</span>
               </button>
+              <button class="icon-btn meta-ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <i class="fas fa-sun" id="themeIcon"></i>
+                <span id="themeLabel">ஒளி</span>
+              </button>
               <button class="icon-btn meta-ctrl-btn" id="searchOpenBtn" type="button" aria-label="Search" title="Search Articles &amp; News">
                 <i class="fas fa-search"></i>
                 <span data-i18n="btn_search">தேடுக</span>
-              </button>
-              <button class="menu-btn-solid meta-ctrl-btn" id="menuOpen" type="button" aria-label="Open menu">
-                <i class="fas fa-bars"></i>
-                <span data-i18n="btn_menu">பட்டியல்</span>
               </button>
             </div>
           </div>
         </div>
 
+        <!-- Tier 1: Centered Masthead Box -->
         <div class="container masthead-wrap">
           <a href="/" class="masthead-box" aria-label="Sengol Home">
             <span class="masthead-logo">
@@ -61,6 +60,7 @@
           </a>
         </div>
 
+        <!-- Tier 2: Tagline & Live Chennai Date -->
         <div class="container">
           <div class="tier2-bar">
             <span class="tier2-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
@@ -68,6 +68,7 @@
           </div>
         </div>
 
+        <!-- Tier 3: Crimson-Outlined Navigation Menu -->
         <div class="container tier3-nav-wrap">
           <nav class="tier3-nav" aria-label="Primary Navigation">
             <a href="/" class="tier3-link ${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
@@ -80,63 +81,8 @@
       `;
     }
 
-    if (sidebarTarget) {
-      sidebarTarget.innerHTML = `
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
-        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
-          <div>
-            <div class="sidebar-header">
-              <div>
-                <div class="sidebar-title" data-i18n="brand_title">செங்கோல்</div>
-                <div class="sidebar-subtitle" data-i18n="sidebar_index">பொருளடக்கம்</div>
-              </div>
-              <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
-                <i class="fas fa-times"></i> <span data-i18n="btn_close">மூடு</span>
-              </button>
-            </div>
-            <nav class="sidebar-nav">
-              <a href="/" class="${isActive('index')}"><span class="sidebar-nav-left"><span class="sidebar-num">01</span><span data-i18n="nav_home">முகப்பு</span></span><span>→</span></a>
-              <a href="/about" class="${isActive('about')}"><span class="sidebar-nav-left"><span class="sidebar-num">02</span><span data-i18n="nav_about">எங்களைப் பற்றி</span></span><span>→</span></a>
-              <a href="/articles" class="${isActive('articles')}"><span class="sidebar-nav-left"><span class="sidebar-num">03</span><span data-i18n="nav_articles">கட்டுரைகள்</span></span><span>→</span></a>
-              <a href="/news" class="${isActive('news')}"><span class="sidebar-nav-left"><span class="sidebar-num">04</span><span data-i18n="nav_news">செய்திகள்</span></span><span>→</span></a>
-              <a href="/contact" class="${isActive('contact')}"><span class="sidebar-nav-left"><span class="sidebar-num">05</span><span data-i18n="nav_contact">தொடர்பு கொள்க</span></span><span>→</span></a>
-            </nav>
-          </div>
-
-          <div class="sidebar-bottom">
-            <div class="sidebar-controls">
-              <div class="sidebar-settings-heading" data-i18n="site_settings">தள அமைப்புகள்</div>
-
-              <div class="sidebar-setting-row">
-                <div class="sidebar-setting-info">
-                  <span class="sidebar-setting-title" data-i18n="setting_theme">வண்ண அமைப்பு</span>
-                  <span class="sidebar-setting-sub" id="sidebarThemeState">இருள்</span>
-                </div>
-                <label class="mono-switch" id="sidebarThemeSwitchWrap" aria-label="Toggle Dark or Light Mode">
-                  <input type="checkbox" id="sidebarThemeSwitch">
-                  <span class="mono-switch-thumb"></span>
-                </label>
-              </div>
-
-              <div class="sidebar-setting-row">
-                <div class="sidebar-setting-info">
-                  <span class="sidebar-setting-title" data-i18n="setting_lang">மொழிபெயர்ப்பு</span>
-                  <span class="sidebar-setting-sub" id="sidebarLangState">தமிழ்</span>
-                </div>
-                <label class="mono-switch" id="sidebarLangSwitchWrap" aria-label="Toggle Tamil or English">
-                  <input type="checkbox" id="sidebarLangSwitch">
-                  <span class="mono-switch-thumb"></span>
-                </label>
-              </div>
-            </div>
-
-            <div class="sidebar-footer">
-              <span data-i18n="meta_issue">மின்னிதழ் • விரைவில்</span>
-              <span style="color:var(--text);" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
-            </div>
-          </div>
-        </aside>
-
+    if (searchHost) {
+      searchHost.innerHTML = `
         <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Articles and News">
           <div class="search-overlay-head">
             <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
@@ -160,7 +106,7 @@
       footerTarget.innerHTML = `
         <div class="container">
           <div class="footer-bottom" style="padding-top:0;">
-            <div class="footer-copy" data-i18n="footer_copy">© 2026 செங்கோல் (Sengol) மின்னிதழ்</div>
+            <div class="footer-copy" data-i18n="footer_copy">© 2027 செங்கோல் (Sengol) மின்னிதழ்</div>
             <div class="footer-links">
               <a href="/" data-i18n="nav_home">முகப்பு</a>
               <a href="/about" data-i18n="nav_about">எங்களைப் பற்றி</a>
@@ -180,14 +126,7 @@
       brand_title: "செங்கோல்",
       brand_subtitle: "மின்னிதழ்",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
-      meta_issue: "மின்னிதழ் • விரைவில்",
-      sidebar_index: "பொருளடக்கம்",
-      site_settings: "தள அமைப்புகள்",
-      setting_theme: "வண்ண அமைப்பு",
-      setting_lang: "மொழிபெயர்ப்பு",
       btn_search: "தேடுக",
-      btn_menu: "பட்டியல்",
-      btn_close: "மூடு",
       btn_close_esc: "மூடு [ESC]",
       theme_dark: "இருள்",
       theme_light: "ஒளி",
@@ -200,20 +139,13 @@
       nav_articles: "கட்டுரைகள்",
       nav_news: "செய்திகள்",
       nav_contact: "தொடர்பு கொள்க",
-      footer_copy: "© 2026 செங்கோல் (Sengol) மின்னிதழ்"
+      footer_copy: "© 2027 செங்கோல் (Sengol) மின்னிதழ்"
     },
     en: {
       brand_title: "Sengol",
       brand_subtitle: "E-Magazine",
       brand_tagline: "சட்டம் எல்லாவற்றையும் விட மேலானது",
-      meta_issue: "E-Magazine • Coming Soon",
-      sidebar_index: "Publication Index",
-      site_settings: "Site Settings",
-      setting_theme: "Theme Mode",
-      setting_lang: "Translation",
       btn_search: "Search",
-      btn_menu: "Menu",
-      btn_close: "Close",
       btn_close_esc: "Close [ESC]",
       theme_dark: "Dark",
       theme_light: "Light",
@@ -226,17 +158,17 @@
       nav_articles: "Articles",
       nav_news: "News",
       nav_contact: "Contact Us",
-      footer_copy: "© 2026 Sengol (செங்கோல்) E-Magazine"
+      footer_copy: "© 2027 Sengol (செங்கோல்) E-Magazine"
     }
   };
 
   renderLayout();
 
-  /* THEME TOGGLE (SIDEBAR SITE SETTINGS) */
+  /* THEME TOGGLE */
   const html = document.documentElement;
-  const sidebarThemeSwitch = document.getElementById('sidebarThemeSwitch');
-  const sidebarThemeSwitchWrap = document.getElementById('sidebarThemeSwitchWrap');
-  const sidebarThemeState = document.getElementById('sidebarThemeState');
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
 
   let currentLang = 'ta';
   try { currentLang = localStorage.getItem('sengol_lang') || 'ta'; } catch (e) {}
@@ -244,12 +176,10 @@
   function applyTheme(theme) {
     const mode = theme === 'light' ? 'light' : 'dark';
     html.setAttribute('data-theme', mode);
-    const isLight = mode === 'light';
-    if (sidebarThemeSwitch) sidebarThemeSwitch.checked = isLight;
-    if (sidebarThemeSwitchWrap) sidebarThemeSwitchWrap.classList.toggle('is-on', isLight);
-    if (sidebarThemeState) {
+    if (themeIcon && themeLabel) {
+      themeIcon.className = mode === 'light' ? 'fas fa-moon' : 'fas fa-sun';
       const dict = baseTranslations[currentLang];
-      sidebarThemeState.textContent = isLight ? dict.theme_light : dict.theme_dark;
+      themeLabel.textContent = mode === 'dark' ? dict.theme_light : dict.theme_dark;
     }
     try { localStorage.setItem('sengol_theme', mode); } catch (e) {}
   }
@@ -258,18 +188,15 @@
   try { savedTheme = localStorage.getItem('sengol_theme') || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
 
-  if (sidebarThemeSwitch) {
-    sidebarThemeSwitch.addEventListener('change', () => {
-      applyTheme(sidebarThemeSwitch.checked ? 'light' : 'dark');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
   }
 
-  /* LANGUAGE TOGGLE (HEADER BUTTON + SIDEBAR SITE SETTINGS SWITCH) */
+  /* LANGUAGE TOGGLE */
   const langToggle = document.getElementById('langToggle');
   const langLabel = document.getElementById('langLabel');
-  const sidebarLangSwitch = document.getElementById('sidebarLangSwitch');
-  const sidebarLangSwitchWrap = document.getElementById('sidebarLangSwitchWrap');
-  const sidebarLangState = document.getElementById('sidebarLangState');
 
   function getTranslation(lang, key) {
     if (window.PAGE_I18N && window.PAGE_I18N[lang] && window.PAGE_I18N[lang][key]) {
@@ -279,34 +206,6 @@
       return baseTranslations[lang][key];
     }
     return null;
-  }
-
-  function applyLanguage(lang) {
-    currentLang = lang === 'en' ? 'en' : 'ta';
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      const val = getTranslation(currentLang, key);
-      if (val) el.innerHTML = val;
-    });
-
-    const isEn = currentLang === 'en';
-    if (langLabel) langLabel.textContent = isEn ? 'தமிழ்' : 'EN';
-    if (sidebarLangSwitch) sidebarLangSwitch.checked = isEn;
-    if (sidebarLangSwitchWrap) sidebarLangSwitchWrap.classList.toggle('is-on', isEn);
-    if (sidebarLangState) sidebarLangState.textContent = isEn ? 'English' : 'தமிழ்';
-
-    html.setAttribute('lang', currentLang);
-    html.setAttribute('data-lang', currentLang);
-    try { localStorage.setItem('sengol_lang', currentLang); } catch (e) {}
-
-    applyTheme(html.getAttribute('data-theme') || 'dark');
-    updateLiveDate();
-
-    const gInput = document.getElementById('globalSearchInput');
-    if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
-    renderSearchResults(gInput ? gInput.value : '');
-
-    document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang: currentLang } }));
   }
 
   function updateLiveDate() {
@@ -331,41 +230,34 @@
     }
   }
 
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ta';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      const val = getTranslation(currentLang, key);
+      if (val) el.innerHTML = val;
+    });
+
+    if (langLabel) langLabel.textContent = currentLang === 'en' ? 'தமிழ்' : 'EN';
+    html.setAttribute('lang', currentLang);
+    html.setAttribute('data-lang', currentLang);
+    try { localStorage.setItem('sengol_lang', currentLang); } catch (e) {}
+
+    applyTheme(html.getAttribute('data-theme') || 'dark');
+    updateLiveDate();
+
+    const gInput = document.getElementById('globalSearchInput');
+    if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
+    renderSearchResults(gInput ? gInput.value : '');
+
+    document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang: currentLang } }));
+  }
+
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'ta' ? 'en' : 'ta');
     });
   }
-
-  if (sidebarLangSwitch) {
-    sidebarLangSwitch.addEventListener('change', () => {
-      applyLanguage(sidebarLangSwitch.checked ? 'en' : 'ta');
-    });
-  }
-
-  /* SIDEBAR DRAWER */
-  const sidebar = document.getElementById('sidebar');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const menuOpen = document.getElementById('menuOpen');
-  const sidebarClose = document.getElementById('sidebarClose');
-
-  function openSidebar() {
-    if (!sidebar || !sidebarOverlay) return;
-    sidebar.classList.add('open');
-    sidebarOverlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSidebar() {
-    if (!sidebar || !sidebarOverlay) return;
-    sidebar.classList.remove('open');
-    sidebarOverlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  if (menuOpen) menuOpen.addEventListener('click', openSidebar);
-  if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
-  if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
 
   /* SEARCH OVERLAY — ONLY ARTICLES & NEWS */
   const EDITORIAL_SEARCH_INDEX = [
@@ -429,7 +321,6 @@
 
   function openSearch() {
     if (!searchOverlay) return;
-    closeSidebar();
     searchOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     renderSearchResults(globalSearchInput ? globalSearchInput.value : '');
@@ -460,10 +351,7 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeSidebar();
-      closeSearch();
-    }
+    if (e.key === 'Escape') closeSearch();
   });
 
   applyLanguage(currentLang);
