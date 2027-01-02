@@ -57,9 +57,25 @@
             <span class="masthead-titles">
               <span class="masthead-title" data-i18n="brand_title">செங்கோல்</span>
               <span class="masthead-subtitle" data-i18n="brand_subtitle">மின்னிதழ்</span>
-              <span class="masthead-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
             </span>
           </a>
+        </div>
+
+        <div class="container">
+          <div class="tier2-bar">
+            <span class="tier2-tagline" data-i18n="brand_tagline">சட்டம் எல்லாவற்றையும் விட மேலானது</span>
+            <span class="tier2-date"><i class="far fa-calendar-alt"></i> <span id="liveDateText"></span></span>
+          </div>
+        </div>
+
+        <div class="container tier3-nav-wrap">
+          <nav class="tier3-nav" aria-label="Primary Navigation">
+            <a href="/" class="tier3-link ${isActive('index')}" data-i18n="nav_home">முகப்பு</a>
+            <a href="/about" class="tier3-link ${isActive('about')}" data-i18n="nav_about">எங்களைப் பற்றி</a>
+            <a href="/articles" class="tier3-link ${isActive('articles')}" data-i18n="nav_articles">கட்டுரைகள்</a>
+            <a href="/news" class="tier3-link ${isActive('news')}" data-i18n="nav_news">செய்திகள்</a>
+            <a href="/contact" class="tier3-link ${isActive('contact')}" data-i18n="nav_contact">தொடர்பு கொள்க</a>
+          </nav>
         </div>
       `;
     }
@@ -284,12 +300,35 @@
     try { localStorage.setItem('sengol_lang', currentLang); } catch (e) {}
 
     applyTheme(html.getAttribute('data-theme') || 'dark');
+    updateLiveDate();
 
     const gInput = document.getElementById('globalSearchInput');
     if (gInput) gInput.placeholder = baseTranslations[currentLang].search_placeholder;
     renderSearchResults(gInput ? gInput.value : '');
 
     document.dispatchEvent(new CustomEvent('sengol:langchange', { detail: { lang: currentLang } }));
+  }
+
+  function updateLiveDate() {
+    const el = document.getElementById('liveDateText');
+    if (!el) return;
+    const now = new Date();
+    if (currentLang === 'ta') {
+      const daysTa = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+      const monthsTa = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
+      const day = daysTa[now.getDay()];
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = monthsTa[now.getMonth()];
+      el.textContent = `சென்னை · ${day}, ${d} ${m} ${now.getFullYear()}`;
+    } else {
+      const formatted = now.toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      el.textContent = `Chennai · ${formatted}`;
+    }
   }
 
   if (langToggle) {
